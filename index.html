@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Hailey2027Budget - Công cụ theo dõi chi tiêu cá nhân và mục tiêu tiết kiệm 200 triệu năm 2027." />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hailey2027Budget" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Hailey2027Budget</title>
+  <style>
+    :root {
+      --background: #f5f7f6;
+      --card: #ffffff;
+      --foreground: #14201b;
+      --muted-foreground: #5c6b64;
+      --placeholder: #8a9791;
+      --border: #dfe5e2;
+      --primary: #059669;
+      --primary-foreground: #ffffff;
+      --secondary: #ebf0ee;
+      --secondary-foreground: #1e2e27;
+      --link: #047857;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #059669;
+      --chart-2: #0ea5e9;
+      --chart-3: #d97706;
+      --chart-4: #6366f1;
+      --chart-5: #ec4899;
+      --chart-6: #64748b;
+    }
+    [data-theme="dark"] {
+      --background: #0e1412;
+      --card: #161f1c;
+      --foreground: #edf3f0;
+      --muted-foreground: #96a79f;
+      --placeholder: #62726b;
+      --border: #25332d;
+      --primary: #10b981;
+      --primary-foreground: #071912;
+      --secondary: #202d28;
+      --secondary-foreground: #e3ece8;
+      --link: #34d399;
+      --success: #34d399;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #10b981;
+      --chart-2: #38bdf8;
+      --chart-3: #f59e0b;
+      --chart-4: #818cf8;
+      --chart-5: #f472b6;
+      --chart-6: #94a3b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; }
+    table { border-collapse: collapse; border-spacing: 0; }
+    h1, h2, h3, p { margin: 0; }
+    kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    input::placeholder { color: var(--placeholder); }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    select { background-color: var(--background); }
+    select option { background-color: var(--card); color: var(--foreground); }
+
+    /* Layout & Display */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .items-stretch { align-items: stretch; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+
+    /* Positioning */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .left-0 { left: 0; }
+    .top-0 { top: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-28 { width: 7rem; }
+    .h-0 { height: 0; }
+    .h-0\.5 { height: 0.125rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[300px\] { min-width: 300px; }
+    .min-w-\[460px\] { min-width: 460px; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-md { max-width: 28rem; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .p-0 { padding: 0; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-px { padding-bottom: 1px; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-2 { column-gap: 0.5rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .gap-y-0\.5 { row-gap: 0.125rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+
+    /* Borders & Radius */
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-b-2 { border-bottom: 2px solid transparent; }
+    .border-dashed { border-style: dashed; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--primary\)\]\/50 { border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
+    .border-\[var\(--chart-4\)\] { border-color: var(--chart-4); }
+    .border-\[var\(--muted-foreground\)\] { border-color: var(--muted-foreground); }
+    .divide-y > * + * { border-top: 1px solid var(--border); }
+    .divide-\[var\(--border\)\] > * + * { border-top-color: var(--border); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colors */
+    .bg-transparent { background-color: transparent; }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--foreground\)\] { background-color: var(--foreground); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--secondary\)\]\/60 { background-color: color-mix(in srgb, var(--secondary) 60%, transparent); }
+    .bg-\[var\(--chart-1\)\] { background-color: var(--chart-1); }
+    .bg-\[var\(--chart-4\)\] { background-color: var(--chart-4); }
+    .text-\[var\(--background\)\] { color: var(--background); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--placeholder\)\] { color: var(--placeholder); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.05rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.45rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.55rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.7rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 1.95rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.35; }
+    .leading-relaxed { line-height: 1.55; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .underline { text-decoration: underline; }
+    .line-through { text-decoration: line-through; }
+    .decoration-dotted { text-decoration-style: dotted; }
+
+    /* Effects & Interaction */
+    .opacity-30 { opacity: 0.3; }
+    .opacity-35 { opacity: 0.35; }
+    .opacity-70 { opacity: 0.7; }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(0,0,0,0.18), 0 4px 10px -4px rgba(0,0,0,0.1); }
+    .shadow-xl { box-shadow: 0 20px 35px -8px rgba(0,0,0,0.28); }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+    .select-none { user-select: none; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.25s ease; }
+    .duration-300 { transition-duration: 300ms; }
+
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:bg-\[var\(--secondary\)\]\/40:hover { background-color: color-mix(in srgb, var(--secondary) 40%, transparent); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:text-\[var\(--error\)\]:hover { color: var(--error); }
+    .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+    .focus\:outline-none:focus { outline: none; }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+
+    /* Responsive sm: >= 640px */
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-none { flex: none; }
+      .sm\:items-center { align-items: center; }
+      .sm\:items-end { align-items: flex-end; }
+      .sm\:items-baseline { align-items: baseline; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:self-auto { align-self: auto; }
+      .sm\:self-end { align-self: flex-end; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:col-span-3 { grid-column: span 3 / span 3; }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:col-span-5 { grid-column: span 5 / span 5; }
+      .sm\:w-32 { width: 8rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:gap-5 { gap: 1.25rem; }
+      .sm\:space-y-5 > * + * { margin-top: 1.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.55rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 1.95rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-right { text-align: right; }
+    }
+
+    /* Responsive md: >= 768px */
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* Responsive lg: >= 1024px */
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    /* Animations */
+    .toast-enter { animation: toastSlide 0.22s ease-out forwards; }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .fade-in { animation: fadeIn 0.18s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Polish for card depth & mobile safe-area */
+    .bg-\[var\(--card\)\] {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    @supports (padding: env(safe-area-inset-bottom)) {
+      #app {
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5 min-w-0">
+
+    <!-- Top Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] leading-tight">
+          Hailey2027Budget
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Mục tiêu <span id="headerGoalLabel" class="font-semibold text-[var(--foreground)] tabular-nums">200tr</span> · Chi tiêu tháng <span id="headerBudgetLabel" class="font-semibold text-[var(--foreground)] tabular-nums">6tr</span> · Ghi nhanh 3 giây
+        </p>
+      </div>
+
+      <!-- Controls: Theme + Month Switcher -->
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button id="themeToggleBtn" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng / tối"
+          class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+          <svg id="themeIconSun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg id="themeIconMoon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-1">
+        <button id="prevMonthBtn" type="button" aria-label="Tháng trước"
+          class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <select id="monthSelect" aria-label="Chọn tháng"
+          class="bg-transparent text-sm font-semibold text-[var(--foreground)] px-1.5 py-1 focus:outline-none cursor-pointer tabular-nums"></select>
+        <button id="nextMonthBtn" type="button" aria-label="Tháng sau"
+          class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tabs -->
+    <nav aria-label="Điều hướng chính" class="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-[var(--border)] pb-px">
+      <button data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium border-b-2 transition cursor-pointer">
+        Ghi nhanh & Tổng quan
+      </button>
+      <button data-tab="planned" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium border-b-2 transition cursor-pointer">
+        Kế hoạch năm <span id="plannedCountBadge" class="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] tabular-nums">0</span>
+      </button>
+      <button data-tab="reports" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium border-b-2 transition cursor-pointer">
+        Báo cáo 2027
+      </button>
+      <button data-tab="history" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium border-b-2 transition cursor-pointer">
+        Lịch sử
+      </button>
+      <button data-tab="settings" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium border-b-2 transition cursor-pointer">
+        Cài đặt & Sao lưu
+      </button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & QUICK ENTRY -->
+    <section id="tab-overview" class="tab-panel space-y-4 sm:space-y-5 fade-in">
+
+      <!-- Clean Monthly Spending Limit Hero Card (Số đã tiêu / 6tr) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <div>
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">
+              Hạn mức chi tiêu <span id="ovMonthLabel">T1/2027</span>
+            </div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+              <span id="ovSpentBig" class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">0đ</span>
+              <span class="text-base sm:text-lg font-medium text-[var(--muted-foreground)]">/ <span id="ovBudgetTotal">6.000.000đ</span></span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-end">
+            <span id="ovStatusText" class="text-xs font-semibold text-[var(--muted-foreground)] tabular-nums">0%</span>
+            <button type="button" id="goPlannedQuickBtn"
+              class="text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-85 transition cursor-pointer tabular-nums whitespace-nowrap">
+              Tiết kiệm: <strong id="ovRealtimeSavedPill">0đ / 200tr</strong>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="ovBudgetBar" class="h-full rounded-full transition-all duration-300" style="width:0%; background:var(--success)"></div>
+        </div>
+        <button type="button" id="ovInsightStrip"
+          class="hidden w-full text-left text-xs px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer items-center justify-between gap-2">
+          <span id="ovInsightText" class="leading-snug"></span>
+          <span class="shrink-0 font-semibold text-[var(--link)] whitespace-nowrap">Xem phân tích →</span>
+        </button>
+      </div>
+
+      <!-- Main 2-column layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+        <!-- Left: Quick Entry + Fixed Shortcut -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-[var(--foreground)]">Ghi chi tiêu nhanh</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-xs">/</kbd></span>
+            </div>
+
+            <!-- Category Chips -->
+            <div>
+              <div class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">1. Chọn hạng mục</div>
+              <div id="quickCategoryChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Smart Cap Hint ("Đỉnh hạn mức") -->
+            <div id="quickCapHint" class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2"></div>
+
+            <!-- Amount Input -->
+            <form id="quickEntryForm" class="space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="quickAmount" class="text-xs font-medium text-[var(--muted-foreground)]">2. Số tiền (gõ 45, 45k hoặc 1.5tr)</label>
+                  <span id="quickAmountPreview" class="text-xs font-semibold text-[var(--primary)] tabular-nums"></span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="quickAmount" type="text" inputmode="decimal" autocomplete="off"
+                    placeholder="VD: 35k, 150, 1.5tr..."
+                    class="flex-1 min-w-0 px-3.5 py-2.5 text-base font-semibold rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+                  <button type="submit"
+                    class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 active:scale-[0.98] transition cursor-pointer shrink-0">
+                    Lưu
+                  </button>
+                </div>
+                <div id="quickImpactPreview" class="hidden mt-1.5 text-xs px-2.5 py-1.5 rounded-lg tabular-nums leading-snug"></div>
+                <!-- Preset buttons -->
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button type="button" data-add-amount="20000" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer tabular-nums">+20k</button>
+                  <button type="button" data-add-amount="35000" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer tabular-nums">+35k</button>
+                  <button type="button" data-add-amount="50000" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer tabular-nums">+50k</button>
+                  <button type="button" data-add-amount="100000" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer tabular-nums">+100k</button>
+                  <button type="button" data-add-amount="200000" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer tabular-nums">+200k</button>
+                  <button type="button" data-add-amount="500000" class="preset-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer tabular-nums">+500k</button>
+                </div>
+              </div>
+
+              <!-- Note & Date -->
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                <input id="quickNote" type="text" placeholder="Ghi chú ngắn (tùy chọn)"
+                  class="sm:col-span-3 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                <input id="quickDate" type="date"
+                  class="sm:col-span-2 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+              </div>
+            </form>
+
+            <!-- Fixed Monthly Shortcuts -->
+            <div id="fixedShortcutsBox" class="pt-2.5 border-t border-[var(--border)]"></div>
+          </div>
+
+          <!-- Quick Snapshot Card linking to Annual Plan -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-[var(--foreground)]">Tiết kiệm 2027 (real-time)</h2>
+              <button type="button" id="goSavingsBtn" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                Ghi gửi tiền
+              </button>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 tabular-nums">
+              <span id="ovSavingsValue" class="text-base font-bold text-[var(--foreground)]">0đ / 200tr</span>
+              <span id="ovSavingsPct" class="text-xs font-semibold text-[var(--primary)]">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="ovSavingsBar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-[var(--border)] tabular-nums">
+              <span class="text-[var(--muted-foreground)]">Hũ chi tiêu kế hoạch 2027</span>
+              <span id="ovJarSummary" class="font-semibold text-[var(--foreground)]">0đ / 10tr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Category Breakdown + Recent Transactions -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-[var(--foreground)]">Hạng mục chi tiêu (<span id="catMonthTitle">T1/2027</span>)</h2>
+              <button type="button" id="goManageCatsBtn" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                Chỉnh hạn mức
+              </button>
+            </div>
+            <div id="categoryProgressList" class="space-y-3.5"></div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-[var(--foreground)]">Ghi chép gần đây (<span id="recentMonthTitle">T1/2027</span>)</h2>
+              <button type="button" id="viewAllHistoryBtn" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                Xem tất cả
+              </button>
+            </div>
+            <div id="recentTransactionsList" class="divide-y divide-[var(--border)]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PLANNED ANNUAL (REAL-TIME SAVINGS + MONTHLY DEPOSITS + 10M PLANNED JAR) -->
+    <section id="tab-planned" class="tab-panel hidden space-y-4 sm:space-y-5 fade-in">
+
+      <!-- 1. Real-time Savings / 200M Goal Hero Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">Số tiền đã tiết kiệm / mục tiêu (real-time)</div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-x-2 tabular-nums">
+              <span id="rtSavedAmount" class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">0đ</span>
+              <span class="text-base sm:text-lg font-medium text-[var(--muted-foreground)]">/ <span id="rtGoalAmount">200.000.000đ</span></span>
+            </div>
+          </div>
+          <div class="text-left sm:text-right">
+            <div id="rtSavedPct" class="text-lg font-bold text-[var(--primary)] tabular-nums">0%</div>
+            <div id="rtSavedNote" class="text-xs text-[var(--muted-foreground)] tabular-nums">Còn thiếu 200.000.000đ</div>
+          </div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="rtSavedBar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div id="rtPaceHint" class="text-xs text-[var(--muted-foreground)] tabular-nums"></div>
+      </div>
+
+      <!-- 2. Monthly Savings Deposits (Số tiền gửi tiết kiệm theo tháng) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">Số tiền gửi tiết kiệm theo tháng</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Bấm trực tiếp vào từng tháng để nhập hoặc sửa số tiền đã gửi.</p>
+          </div>
+          <span id="savingsMonthsCount" class="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">0/12 tháng</span>
+        </div>
+
+        <!-- Quick Save Form -->
+        <form id="quickSaveDepositForm" class="flex flex-col sm:flex-row gap-2">
+          <select id="saveDepositMonth"
+            class="sm:w-32 px-3 py-2 text-sm font-medium rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+          <input id="saveDepositAmount" type="text" inputmode="decimal" placeholder="VD: 15tr, 16.7tr, 20tr..."
+            class="flex-1 min-w-0 px-3 py-2 text-sm font-semibold rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-save-preset="15000000" class="save-preset-btn text-xs px-2.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 cursor-pointer tabular-nums">15tr</button>
+            <button type="button" data-save-preset="16700000" class="save-preset-btn text-xs px-2.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 cursor-pointer tabular-nums">16,7tr</button>
+            <button type="button" data-save-preset="20000000" class="save-preset-btn text-xs px-2.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 cursor-pointer tabular-nums">20tr</button>
+            <button type="submit"
+              class="px-4 py-2 text-sm font-bold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+              Cập nhật
+            </button>
+          </div>
+        </form>
+
+        <!-- 12-Month Grid -->
+        <div id="monthlySavingsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- 3. Hũ chi tiêu kế hoạch 2027: 10tr -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <div class="p-4 space-y-3 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Hũ chi tiêu kế hoạch 2027</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Tách riêng với hạn mức 6tr/tháng để quản lý các khoản lớn trong năm.</p>
+            </div>
+            <button type="button" id="editJarLimitBtn"
+              class="text-xs font-medium px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer whitespace-nowrap tabular-nums">
+              Sửa hũ: <span id="jarLimitChipText">10tr</span>
+            </button>
+          </div>
+
+          <!-- Jar Progress -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 tabular-nums">
+              <div>
+                <span id="jarActualBig" class="text-xl font-bold text-[var(--foreground)]">0đ</span>
+                <span class="text-sm text-[var(--muted-foreground)]"> / <span id="jarLimitBig">10.000.000đ</span></span>
+              </div>
+              <div id="jarStatusText" class="text-xs font-semibold text-[var(--muted-foreground)]">Còn 10.000.000đ trong hũ</div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden relative">
+              <div id="jarEstBar" class="h-full rounded-full transition-all duration-300 opacity-35 absolute left-0 top-0" style="width:0%; background:var(--chart-4)"></div>
+              <div id="jarActualBar" class="h-full rounded-full transition-all duration-300 relative" style="width:0%; background:var(--chart-4)"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] tabular-nums">
+              <span>Đã lên kế hoạch: <strong id="jarEstText" class="text-[var(--foreground)]">0đ</strong></span>
+              <span id="jarDoneCount">0/0 khoản đã chi</span>
+            </div>
+          </div>
+
+          <!-- Quick Add Suggestions -->
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" data-plan-tpl="Tết / Lì xì gia đình|2|3000000" class="plan-tpl-btn text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">+ Tết / Lì xì (3tr)</button>
+            <button type="button" data-plan-tpl="Du lịch / Về quê|6|3000000" class="plan-tpl-btn text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">+ Du lịch (3tr)</button>
+            <button type="button" data-plan-tpl="Bảo dưỡng xe / Bảo hiểm|4|1500000" class="plan-tpl-btn text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">+ Bảo dưỡng xe (1,5tr)</button>
+            <button type="button" data-plan-tpl="Khám sức khỏe định kỳ|9|1500000" class="plan-tpl-btn text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">+ Khám sức khỏe (1,5tr)</button>
+            <button type="button" data-plan-tpl="Hiếu hỉ / Quà lễ|11|1000000" class="plan-tpl-btn text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">+ Hiếu hỉ (1tr)</button>
+          </div>
+
+          <!-- Add Planned Item Form -->
+          <form id="plannedForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+            <input id="planTitle" type="text" required placeholder="Tên khoản trong hũ (VD: Đám cưới bạn)"
+              class="sm:col-span-4 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <input id="planAmount" type="text" inputmode="decimal" required placeholder="Dự kiến (VD: 2tr)"
+              class="sm:col-span-2 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+            <select id="planMonth"
+              class="sm:col-span-2 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></select>
+            <input id="planNote" type="text" placeholder="Ghi chú (tùy chọn)"
+              class="sm:col-span-2 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button type="submit"
+              class="sm:col-span-2 px-4 py-2 text-sm font-semibold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              Thêm vào hũ
+            </button>
+          </form>
+        </div>
+
+        <!-- Planned Items List -->
+        <div id="plannedList" class="divide-y divide-[var(--border)]"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REPORTS 2027 -->
+    <section id="tab-reports" class="tab-panel hidden space-y-4 sm:space-y-5 fade-in">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Chi tiêu tháng (cả năm)</div>
+          <div id="repYearSpent" class="text-xl font-bold text-[var(--foreground)] tabular-nums mt-1">0đ</div>
+          <div id="repYearSpentSub" class="text-xs text-[var(--muted-foreground)] mt-1 tabular-nums">/ 72.000.000đ hạn mức năm</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Hũ chi tiêu kế hoạch 2027</div>
+          <div id="repJarSpent" class="text-xl font-bold text-[var(--foreground)] tabular-nums mt-1">0đ</div>
+          <div id="repJarSub" class="text-xs text-[var(--muted-foreground)] mt-1 tabular-nums">/ 10.000.000đ</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Đã tiết kiệm (real-time)</div>
+          <div id="repYearSaved" class="text-xl font-bold text-[var(--primary)] tabular-nums mt-1">0đ</div>
+          <div id="repYearGap" class="text-xs text-[var(--muted-foreground)] mt-1 tabular-nums">/ 200.000.000đ mục tiêu</div>
+        </div>
+      </div>
+
+      <!-- Actionable Analysis & Adjustment Guide -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">Phân tích & Gợi ý điều chỉnh <span id="repAdviceMonthTitle">T1/2027</span></h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Tổng hợp tự động từ hạn mức 6tr/tháng, hũ kế hoạch 10tr và tiến độ 200tr</p>
+          </div>
+          <button type="button" id="repGoQuickBtn" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 transition cursor-pointer whitespace-nowrap">
+            Về Ghi nhanh
+          </button>
+        </div>
+        <div id="repAdviceList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- 12-Month Spending Chart -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Chi tiêu 12 tháng năm 2027</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Gồm chi thực tế và khoản dự kiến trong hũ 10tr</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-1)] inline-block"></span>Chi tháng</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-4)] inline-block"></span>KH đã chi</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--chart-4)] opacity-35 inline-block border border-[var(--chart-4)]"></span>KH dự kiến</span>
+            </div>
+          </div>
+          <div id="monthlyChartContainer" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Cumulative Savings 200M Chart -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">Lộ trình tích lũy 200tr</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Thực tế lũy kế vs mốc đều mỗi tháng</p>
+            </div>
+            <div class="flex items-center gap-2.5 text-xs text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-[var(--primary)] inline-block"></span>Thực tế</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0 border-t border-dashed border-[var(--muted-foreground)] inline-block"></span>Mục tiêu</span>
+            </div>
+          </div>
+          <div id="savingsTrendChartContainer" class="w-full overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- Planned Jar 10M Breakdown by Month -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">Phân tích Hũ chi tiêu kế hoạch 2027</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Xem tháng nào sắp có khoản chi lớn để chủ động trích lập</p>
+          </div>
+          <button type="button" id="repGoPlannedBtn" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Quản lý hũ kế hoạch</button>
+        </div>
+        <div id="repJarAnalysisContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- Category Breakdown + Monthly Ledger -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <h2 class="text-base font-bold text-[var(--foreground)]">Tỷ trọng theo hạng mục</h2>
+          <div id="categoryBreakdownContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-[var(--foreground)]">Tổng hợp 12 tháng</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Bấm ô Tiết kiệm để chỉnh nhanh</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-xs text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                  <th class="px-3.5 py-2.5 font-medium">Tháng</th>
+                  <th class="px-2.5 py-2.5 font-medium text-right">Chi tháng</th>
+                  <th class="px-2.5 py-2.5 font-medium text-right">Hũ KH</th>
+                  <th class="px-2.5 py-2.5 font-medium text-right">Gửi TK</th>
+                  <th class="px-3.5 py-2.5 font-medium text-right">Lũy kế</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyTableBody" class="divide-y divide-[var(--border)] tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HISTORY -->
+    <section id="tab-history" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row gap-2.5">
+        <input id="historySearch" type="text" placeholder="Tìm theo ghi chú, tên hạng mục..."
+          class="flex-1 min-w-0 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <div class="flex gap-2">
+          <select id="historyMonthFilter"
+            class="flex-1 sm:flex-none px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="all">Tất cả tháng</option>
+          </select>
+          <select id="historyCatFilter"
+            class="flex-1 sm:flex-none px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+            <option value="all">Mọi hạng mục</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="historyCountLabel">0 giao dịch</span>
+          <span id="historySumLabel" class="font-semibold text-[var(--foreground)] tabular-nums">Tổng: 0đ</span>
+        </div>
+        <div id="historyList" class="divide-y divide-[var(--border)]"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS & BACKUP -->
+    <section id="tab-settings" class="tab-panel hidden space-y-4 sm:space-y-5 fade-in">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <h2 class="text-base font-bold text-[var(--foreground)]">Mục tiêu & Hũ chi tiêu kế hoạch 2027</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="settingGoal" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Mục tiêu tiết kiệm năm 2027 (VNĐ)</label>
+            <input id="settingGoal" type="text" inputmode="decimal"
+              class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+          </div>
+          <div>
+            <label for="settingJarLimit" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Hũ chi tiêu kế hoạch 2027 (VNĐ)</label>
+            <input id="settingJarLimit" type="text" inputmode="decimal"
+              class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button id="saveGoalSettingsBtn" type="button"
+            class="px-4 py-2 text-sm font-semibold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            Lưu cài đặt
+          </button>
+        </div>
+      </div>
+
+      <!-- Categories & Budgets -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">Hạng mục chi tiêu & hạn mức tháng</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Mặc định tổng hạn mức tháng là 6tr (Biếu mẹ 3tr, Ăn uống cá nhân 1,5tr, Mua sắm cá nhân 1,5tr, Phát sinh khác tính chung vào 6tr).</p>
+        </div>
+
+        <div id="settingsCategoryList" class="divide-y divide-[var(--border)]"></div>
+
+        <form id="addCategoryForm" class="pt-3 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <input id="newCatName" type="text" required placeholder="Tên hạng mục mới (VD: Cafe, Đi lại)"
+            class="sm:col-span-5 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <input id="newCatBudget" type="text" inputmode="decimal" placeholder="Hạn mức (0 nếu chung)"
+            class="sm:col-span-3 px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] tabular-nums" />
+          <label class="sm:col-span-2 flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+            <input id="newCatFixed" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5" />
+            Cố định
+          </label>
+          <button type="submit"
+            class="sm:col-span-2 px-3.5 py-2 text-sm font-semibold rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">
+            + Thêm
+          </button>
+        </form>
+      </div>
+
+      <!-- Backup / Export -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">Sao lưu & Xuất Excel / Google Sheets</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Dữ liệu tự động lưu trên trình duyệt của thiết bị này. Xuất CSV hoặc sao lưu JSON bất cứ lúc nào.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="exportCsvBtn" type="button"
+            class="px-3.5 py-2 text-sm font-medium rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            Xuất CSV (Excel / Sheets)
+          </button>
+          <button id="copyReportBtn" type="button"
+            class="px-3.5 py-2 text-sm font-medium rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">
+            Copy tóm tắt tháng
+          </button>
+          <button id="exportJsonBtn" type="button"
+            class="px-3.5 py-2 text-sm font-medium rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer">
+            Sao lưu JSON
+          </button>
+          <label class="px-3.5 py-2 text-sm font-medium rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 transition cursor-pointer inline-flex items-center">
+            Khôi phục JSON
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+          <button id="resetAllBtn" type="button"
+            class="px-3.5 py-2 text-sm font-medium rounded-xl border border-[var(--border)] text-[var(--error)] hover:bg-[var(--secondary)] transition cursor-pointer">
+            Đặt lại từ đầu
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toastRoot" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+  <!-- Reusable Edit Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 id="editModalTitle" class="text-base font-bold text-[var(--foreground)]">Chỉnh sửa</h3>
+        <button id="editModalClose" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer p-1">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="editModalForm" class="space-y-3"></form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'finance_tracker_2027_v1';
+      const CHART_COLORS = [
+        'var(--chart-1)',
+        'var(--chart-2)',
+        'var(--chart-3)',
+        'var(--chart-4)',
+        'var(--chart-5)',
+        'var(--chart-6)'
+      ];
+
+      function createDefaultState() {
+        return {
+          schemaVersion: 2,
+          year: 2027,
+          goalAmount: 200000000,
+          plannedJarLimit: 10000000,
+          selectedMonth: '2027-01',
+          categories: [
+            { id: 'bieu-me', name: 'Biếu mẹ', budget: 3000000, fixed: true, colorIdx: 0 },
+            { id: 'an-uong', name: 'Ăn uống cá nhân', budget: 1500000, fixed: false, colorIdx: 1 },
+            { id: 'mua-sam', name: 'Mua sắm cá nhân', budget: 1500000, fixed: false, colorIdx: 2 },
+            { id: 'phat-sinh', name: 'Phát sinh khác', budget: 0, fixed: false, colorIdx: 3 }
+          ],
+          transactions: [], // { id, date, categoryId, amount, note }
+          monthlySavings: {}, // { '2027-01': 16700000, ... }
+          planned: [] // { id, title, month, estimated, actual, done, note }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          const merged = {
+            ...def,
+            ...parsed,
+            plannedJarLimit: Number(parsed.plannedJarLimit) > 0 ? Number(parsed.plannedJarLimit) : 10000000,
+            monthlySavings: parsed.monthlySavings && typeof parsed.monthlySavings === 'object' ? parsed.monthlySavings : {},
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : def.categories,
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            planned: Array.isArray(parsed.planned) ? parsed.planned : []
+          };
+
+          // Smooth migration from v1 -> v2 (rename categories + add "Phát sinh khác")
+          if (!parsed.schemaVersion || parsed.schemaVersion < 2) {
+            merged.categories = merged.categories.map(c => {
+              if (c.id === 'an-uong' && c.name === 'Ăn uống') return { ...c, name: 'Ăn uống cá nhân' };
+              if (c.id === 'mua-sam' && c.name === 'Mua sắm') return { ...c, name: 'Mua sắm cá nhân' };
+              return c;
+            });
+            if (!merged.categories.some(c => c.id === 'phat-sinh' || c.name.toLowerCase() === 'phát sinh khác')) {
+              merged.categories.push({ id: 'phat-sinh', name: 'Phát sinh khác', budget: 0, fixed: false, colorIdx: 3 });
+            }
+            merged.schemaVersion = 2;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          }
+          return merged;
+        } catch {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let activeTab = 'overview';
+      let selectedQuickCat = state.categories.find(c => c.id === 'an-uong')?.id || state.categories[0]?.id;
+      let lastUndo = null;
+      let toastTimer = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function parseVND(input) {
+        if (input === null || input === undefined) return 0;
+        let s = String(input).trim().toLowerCase().replace(/\s+/g, '').replace(/đ|vnd/g, '');
+        if (!s) return 0;
+        const trMatch = s.match(/^([0-9]+(?:[.,][0-9]+)?)(tr|m|trieu|triệu)$/);
+        if (trMatch) {
+          const num = parseFloat(trMatch[1].replace(',', '.'));
+          return Number.isFinite(num) ? Math.round(num * 1000000) : 0;
+        }
+        const kMatch = s.match(/^([0-9]+(?:[.,][0-9]+)?)(k|ng|nghin|nghìn)$/);
+        if (kMatch) {
+          const num = parseFloat(kMatch[1].replace(',', '.'));
+          return Number.isFinite(num) ? Math.round(num * 1000) : 0;
+        }
+        if (/^[0-9]{1,3}([.,][0-9]{3})+$/.test(s)) {
+          return parseInt(s.replace(/[.,]/g, ''), 10) || 0;
+        }
+        const num = parseFloat(s.replace(',', '.'));
+        if (!Number.isFinite(num) || num <= 0) return 0;
+        if (num < 1000) return Math.round(num * 1000);
+        return Math.round(num);
+      }
+
+      function parseExactOrShortcutVND(input) {
+        const s = String(input ?? '').trim();
+        if (!s || s === '0') return 0;
+        return parseVND(s);
+      }
+
+      function fmtVND(n) {
+        return Math.round(Number(n) || 0).toLocaleString('vi-VN') + 'đ';
+      }
+
+      function fmtShort(n) {
+        const abs = Math.abs(n);
+        const sign = n < 0 ? '-' : '';
+        if (abs >= 1000000) {
+          const tr = abs / 1000000;
+          const str = tr % 1 === 0 ? tr.toFixed(0) : tr.toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+          return `${sign}${str}tr`;
+        }
+        if (abs >= 1000) {
+          const k = abs / 1000;
+          const str = k % 1 === 0 ? k.toFixed(0) : k.toFixed(1).replace(/\.0$/, '').replace('.', ',');
+          return `${sign}${str}k`;
+        }
+        return `${sign}${abs}đ`;
+      }
+
+      function esc(str) {
+        return String(str ?? '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function monthKey(m) {
+        return `${state.year}-${String(m).padStart(2, '0')}`;
+      }
+
+      function parseMonthNum(key) {
+        return parseInt(String(key).split('-')[1], 10) || 1;
+      }
+
+      function monthLabel(key) {
+        return `T${parseMonthNum(key)}/${state.year}`;
+      }
+
+      function getCategory(id) {
+        return state.categories.find(c => c.id === id) || { id, name: 'Khác', budget: 0, fixed: false, colorIdx: 5 };
+      }
+
+      function getCatColor(cat) {
+        return CHART_COLORS[(cat.colorIdx ?? 0) % CHART_COLORS.length];
+      }
+
+      function getMonthTx(key) {
+        return state.transactions.filter(t => String(t.date).startsWith(key));
+      }
+
+      function getMonthSpent(key) {
+        return getMonthTx(key).reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+      }
+
+      function getMonthSaving(key) {
+        return Number(state.monthlySavings[key]) || 0;
+      }
+
+      function getTotalSavedRealtime() {
+        let sum = 0;
+        for (let m = 1; m <= 12; m++) sum += getMonthSaving(monthKey(m));
+        return sum;
+      }
+
+      function getSavedMonthsCount() {
+        let count = 0;
+        for (let m = 1; m <= 12; m++) {
+          if (getMonthSaving(monthKey(m)) > 0) count++;
+        }
+        return count;
+      }
+
+      function getMonthPlannedActual(mNum) {
+        return state.planned
+          .filter(p => Number(p.month) === Number(mNum) && p.done)
+          .reduce((sum, p) => sum + (Number(p.actual || p.estimated) || 0), 0);
+      }
+
+      function getMonthPlannedEstPending(mNum) {
+        return state.planned
+          .filter(p => Number(p.month) === Number(mNum) && !p.done)
+          .reduce((sum, p) => sum + (Number(p.estimated) || 0), 0);
+      }
+
+      function getMonthPlannedItems(mNum) {
+        return state.planned.filter(p => Number(p.month) === Number(mNum));
+      }
+
+      function daysInMonth(key) {
+        const [y, m] = key.split('-').map(Number);
+        return new Date(y, m, 0).getDate();
+      }
+
+      function getDaysLeftInMonth(key) {
+        const now = new Date();
+        const ymNow = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const dim = daysInMonth(key);
+        if (key === ymNow) return Math.max(1, dim - now.getDate() + 1);
+        return dim;
+      }
+
+      function getSafeCapInfo(key, catId) {
+        const monthTx = getMonthTx(key);
+        const monthSpent = monthTx.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const totalBudget = getTotalMonthlyBudget();
+        const monthLeft = totalBudget - monthSpent;
+        const cat = getCategory(catId);
+        const catSpent = monthTx.filter(t => t.categoryId === catId).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const hasCatCap = (Number(cat.budget) || 0) > 0;
+        const catLeft = hasCatCap ? (Number(cat.budget) - catSpent) : monthLeft;
+        const safeCap = hasCatCap ? Math.min(catLeft, monthLeft) : monthLeft;
+        return { cat, hasCatCap, catSpent, catLeft, monthSpent, totalBudget, monthLeft, safeCap };
+      }
+
+      function getTotalMonthlyBudget() {
+        return state.categories.reduce((sum, c) => sum + (Number(c.budget) || 0), 0);
+      }
+
+      function getTotalPlannedEst() {
+        return state.planned.reduce((sum, p) => sum + (Number(p.estimated) || 0), 0);
+      }
+
+      function getTotalPlannedActual() {
+        return state.planned.filter(p => p.done).reduce((sum, p) => sum + (Number(p.actual || p.estimated) || 0), 0);
+      }
+
+      function getTotalYearTxSpent() {
+        return state.transactions
+          .filter(t => String(t.date).startsWith(String(state.year)))
+          .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+      }
+
+      function showToast(msg, undoAction = null) {
+        const root = document.getElementById('toastRoot');
+        if (toastTimer) clearTimeout(toastTimer);
+        lastUndo = undoAction;
+        root.innerHTML = `
+          <div class="toast-enter pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-sm font-medium shadow-lg whitespace-nowrap">
+            <span>${esc(msg)}</span>
+            ${undoAction ? `<button id="toastUndoBtn" type="button" class="underline font-bold cursor-pointer">Hoàn tác</button>` : ''}
+          </div>
+        `;
+        if (undoAction) {
+          document.getElementById('toastUndoBtn')?.addEventListener('click', () => {
+            if (lastUndo) { lastUndo(); lastUndo = null; }
+            root.innerHTML = '';
+          });
+        }
+        toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3600);
+      }
+
+      function defaultDateForMonth(key) {
+        const now = new Date();
+        const ymNow = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        return ymNow === key ? `${key}-${String(now.getDate()).padStart(2, '0')}` : `${key}-01`;
+      }
+
+      function initSelects() {
+        const monthSelect = document.getElementById('monthSelect');
+        const planMonth = document.getElementById('planMonth');
+        const saveDepositMonth = document.getElementById('saveDepositMonth');
+        const historyMonthFilter = document.getElementById('historyMonthFilter');
+        monthSelect.innerHTML = '';
+        planMonth.innerHTML = '';
+        saveDepositMonth.innerHTML = '';
+        historyMonthFilter.innerHTML = '<option value="all">Tất cả tháng</option>';
+        for (let m = 1; m <= 12; m++) {
+          const key = monthKey(m);
+          monthSelect.insertAdjacentHTML('beforeend', `<option value="${key}">Tháng ${m}/${state.year}</option>`);
+          planMonth.insertAdjacentHTML('beforeend', `<option value="${m}">Tháng ${m}</option>`);
+          saveDepositMonth.insertAdjacentHTML('beforeend', `<option value="${key}">Tháng ${m}/${state.year}</option>`);
+          historyMonthFilter.insertAdjacentHTML('beforeend', `<option value="${key}">Tháng ${m}/${state.year}</option>`);
+        }
+        monthSelect.value = state.selectedMonth;
+        saveDepositMonth.value = state.selectedMonth;
+        document.getElementById('quickDate').value = defaultDateForMonth(state.selectedMonth);
+      }
+
+      function setTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('border-[var(--primary)]', active);
+          btn.classList.toggle('text-[var(--foreground)]', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tab}`);
+        });
+        renderAll();
+      }
+
+      function renderAll() {
+        if (!state.categories.some(c => c.id === selectedQuickCat) && state.categories.length) {
+          selectedQuickCat = state.categories[0].id;
+        }
+        const totalBudget = getTotalMonthlyBudget();
+        document.getElementById('headerGoalLabel').textContent = fmtShort(state.goalAmount);
+        document.getElementById('headerBudgetLabel').textContent = fmtShort(totalBudget);
+        document.getElementById('monthSelect').value = state.selectedMonth;
+        document.getElementById('plannedCountBadge').textContent = state.planned.length;
+
+        renderOverview();
+        if (activeTab === 'planned') renderPlanned();
+        if (activeTab === 'reports') renderReports();
+        if (activeTab === 'history') renderHistory();
+        if (activeTab === 'settings') renderSettings();
+      }
+
+      function renderOverview() {
+        const key = state.selectedMonth;
+        const mLabel = monthLabel(key);
+        const monthTx = getMonthTx(key);
+        const monthSpent = getMonthSpent(key);
+        const totalBudget = getTotalMonthlyBudget();
+        const ratio = totalBudget > 0 ? (monthSpent / totalBudget) * 100 : 0;
+
+        // Hero Spent / 6tr Bar
+        document.getElementById('ovMonthLabel').textContent = mLabel;
+        document.getElementById('ovSpentBig').textContent = fmtVND(monthSpent);
+        document.getElementById('ovBudgetTotal').textContent = fmtVND(totalBudget);
+        const barEl = document.getElementById('ovBudgetBar');
+        const statusEl = document.getElementById('ovStatusText');
+        barEl.style.width = `${Math.min(100, ratio)}%`;
+        if (monthSpent > totalBudget && totalBudget > 0) {
+          barEl.style.background = 'var(--error)';
+          statusEl.style.color = 'var(--error)';
+          statusEl.textContent = `Vượt ${fmtShort(monthSpent - totalBudget)} (${ratio.toFixed(0)}%)`;
+        } else if (ratio >= 75) {
+          barEl.style.background = 'var(--warning)';
+          statusEl.style.color = 'var(--warning)';
+          statusEl.textContent = `${ratio.toFixed(0)}% hạn mức`;
+        } else {
+          barEl.style.background = 'var(--success)';
+          statusEl.style.color = 'var(--muted-foreground)';
+          statusEl.textContent = `${ratio.toFixed(0)}% hạn mức`;
+        }
+
+        // Compact 1-line insight strip linking to Reports
+        const mNum = parseMonthNum(key);
+        const insightStrip = document.getElementById('ovInsightStrip');
+        const insightText = document.getElementById('ovInsightText');
+        const flexSpent = monthTx.filter(t => (Number(getCategory(t.categoryId).budget) || 0) === 0).reduce((s, t) => s + t.amount, 0);
+        const mPlanPending = getMonthPlannedEstPending(mNum);
+        const totalPlanEst = getTotalPlannedEst();
+        let insightMsg = '';
+        if (monthSpent > totalBudget && totalBudget > 0) {
+          insightMsg = `⚠ Tháng này đang vượt hạn mức ${fmtShort(monthSpent - totalBudget)} — xem gợi ý cắt giảm tháng tới`;
+        } else if (flexSpent > 0 && ratio >= 50) {
+          insightMsg = `Phát sinh khác đã chiếm ${fmtShort(flexSpent)} trong ${fmtShort(totalBudget)} — cân đối lại ăn uống/mua sắm`;
+        } else if (mPlanPending > 0) {
+          insightMsg = `Trong ${mLabel} có dự kiến chi ${fmtShort(mPlanPending)} từ hũ kế hoạch ${fmtShort(state.plannedJarLimit)}`;
+        } else if (totalPlanEst > state.plannedJarLimit) {
+          insightMsg = `Tổng kế hoạch năm (${fmtShort(totalPlanEst)}) đang vượt hũ ${fmtShort(state.plannedJarLimit)}`;
+        } else if (ratio >= 75) {
+          insightMsg = `Đã dùng ${ratio.toFixed(0)}% hạn mức ${fmtShort(totalBudget)} — chỉ còn đỉnh ${fmtShort(Math.max(0, totalBudget - monthSpent))}`;
+        }
+        if (insightMsg) {
+          insightText.textContent = insightMsg;
+          insightStrip.classList.remove('hidden');
+          insightStrip.classList.add('flex');
+        } else {
+          insightStrip.classList.add('hidden');
+          insightStrip.classList.remove('flex');
+        }
+
+        // Realtime Savings Pill & Snapshot
+        const totalSaved = getTotalSavedRealtime();
+        const savedPct = state.goalAmount > 0 ? Math.min(100, (totalSaved / state.goalAmount) * 100) : 0;
+        const jarActual = getTotalPlannedActual();
+        document.getElementById('ovRealtimeSavedPill').textContent = `${fmtShort(totalSaved)} / ${fmtShort(state.goalAmount)}`;
+        document.getElementById('ovSavingsValue').textContent = `${fmtShort(totalSaved)} / ${fmtShort(state.goalAmount)}`;
+        document.getElementById('ovSavingsPct').textContent = `${savedPct.toFixed(0)}%`;
+        document.getElementById('ovSavingsBar').style.width = `${savedPct}%`;
+        document.getElementById('ovSavingsBar').style.background = savedPct >= 100 ? 'var(--success)' : 'var(--primary)';
+        document.getElementById('ovJarSummary').textContent = `${fmtShort(jarActual)} / ${fmtShort(state.plannedJarLimit)}`;
+
+        // Quick Category Chips
+        const chipsWrap = document.getElementById('quickCategoryChips');
+        chipsWrap.innerHTML = state.categories.map(cat => {
+          const active = cat.id === selectedQuickCat;
+          return `
+            <button type="button" data-qcat="${esc(cat.id)}"
+              class="qcat-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition cursor-pointer flex items-center gap-1.5 ${
+                active
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                  : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+              }">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${active ? 'currentColor' : getCatColor(cat)}"></span>
+              ${esc(cat.name)}
+            </button>
+          `;
+        }).join('');
+        chipsWrap.querySelectorAll('.qcat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedQuickCat = btn.dataset.qcat;
+            renderOverview();
+            document.getElementById('quickAmount').focus();
+          });
+        });
+
+        // Smart Cap Hint ("Đỉnh hạn mức") inside Quick Entry
+        const capInfo = getSafeCapInfo(key, selectedQuickCat);
+        const capBox = document.getElementById('quickCapHint');
+        const daysLeft = getDaysLeftInMonth(key);
+        const safeCap = capInfo.safeCap;
+        if (safeCap <= 0) {
+          const overMsg = capInfo.monthLeft <= 0
+            ? `Đã chạm/vượt trần ${fmtShort(capInfo.totalBudget)} tháng này`
+            : `Đã vượt hạn mức ${esc(capInfo.cat.name)} (${fmtShort(Math.abs(capInfo.catLeft))})`;
+          capBox.innerHTML = `
+            <span class="font-semibold" style="color:var(--error)">⚠ ${overMsg}</span>
+            <span class="text-[var(--muted-foreground)] tabular-nums">Đỉnh còn: 0đ</span>
+          `;
+        } else {
+          const perDayHint = (!capInfo.cat.fixed && capInfo.hasCatCap && daysLeft > 0)
+            ? ` · ~${fmtShort(Math.floor(safeCap / daysLeft))}/ngày`
+            : (!capInfo.hasCatCap && daysLeft > 0 ? ` · theo trần ${fmtShort(capInfo.totalBudget)}` : '');
+          const limitSource = capInfo.hasCatCap && capInfo.monthLeft < capInfo.catLeft
+            ? ` (bị chặn bởi trần ${fmtShort(capInfo.totalBudget)})`
+            : '';
+          capBox.innerHTML = `
+            <div class="min-w-0 leading-snug">
+              <span class="text-[var(--muted-foreground)]">Đỉnh ${esc(capInfo.cat.name)} còn: </span>
+              <strong class="text-[var(--foreground)] tabular-nums">${fmtVND(safeCap)}</strong>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${perDayHint}${limitSource}</span>
+            </div>
+            <button type="button" id="fillMaxCapBtn"
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] font-semibold hover:opacity-80 transition cursor-pointer tabular-nums">
+              Ghi đỉnh ${fmtShort(safeCap)}
+            </button>
+          `;
+          document.getElementById('fillMaxCapBtn')?.addEventListener('click', () => {
+            const qa = document.getElementById('quickAmount');
+            qa.value = String(safeCap);
+            updateAmountPreview();
+            qa.focus();
+          });
+        }
+
+        // Fixed monthly shortcut buttons
+        const fixedBox = document.getElementById('fixedShortcutsBox');
+        const fixedCats = state.categories.filter(c => c.fixed && c.budget > 0);
+        if (fixedCats.length) {
+          fixedBox.classList.remove('hidden');
+          fixedBox.innerHTML = `
+            <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">Ghi 1 chạm khoản cố định ${mLabel}</div>
+            <div class="flex flex-wrap gap-2">
+              ${fixedCats.map(cat => {
+                const spentCat = monthTx.filter(t => t.categoryId === cat.id).reduce((s, t) => s + t.amount, 0);
+                const done = spentCat >= cat.budget;
+                return `
+                  <button type="button" data-fixed-id="${esc(cat.id)}" ${done ? 'disabled' : ''}
+                    class="fixed-quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+                      done
+                        ? 'bg-[var(--secondary)] text-[var(--muted-foreground)] border-transparent cursor-default'
+                        : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)] cursor-pointer'
+                    }">
+                    ${done
+                      ? `<svg class="w-3.5 h-3.5 text-[var(--success)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Đã ${esc(cat.name)}`
+                      : `+ ${esc(cat.name)} (${fmtShort(cat.budget)})`}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+          fixedBox.querySelectorAll('.fixed-quick-btn:not([disabled])').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const cat = getCategory(btn.dataset.fixedId);
+              addTransaction({
+                categoryId: cat.id,
+                amount: cat.budget,
+                date: defaultDateForMonth(state.selectedMonth),
+                note: `Cố định ${monthLabel(state.selectedMonth)}`
+              });
+            });
+          });
+        } else {
+          fixedBox.classList.add('hidden');
+        }
+
+        // Category Progress List
+        document.getElementById('catMonthTitle').textContent = mLabel;
+        const catList = document.getElementById('categoryProgressList');
+        const monthLeftAll = Math.max(0, totalBudget - monthSpent);
+        catList.innerHTML = state.categories.map(cat => {
+          const spent = monthTx.filter(t => t.categoryId === cat.id).reduce((s, t) => s + t.amount, 0);
+          const budget = Number(cat.budget) || 0;
+          const hasCap = budget > 0;
+          const pct = hasCap ? (spent / budget) * 100 : (totalBudget > 0 ? (spent / totalBudget) * 100 : 0);
+          let barColor = getCatColor(cat);
+          let subText = '';
+          let subColor = 'var(--muted-foreground)';
+          let rightHint = '';
+
+          if (hasCap) {
+            const catRem = Math.min(budget - spent, totalBudget - monthSpent);
+            if (spent > budget) {
+              barColor = 'var(--error)';
+              subColor = 'var(--error)';
+              subText = `Vượt ${fmtVND(spent - budget)}`;
+            } else if (pct >= 75) {
+              barColor = 'var(--warning)';
+              subColor = 'var(--warning)';
+              subText = `${pct.toFixed(0)}% hạn mức`;
+              rightHint = `Đỉnh còn: ${fmtShort(Math.max(0, catRem))}`;
+            } else {
+              subText = `${pct.toFixed(0)}% hạn mức`;
+              rightHint = !cat.fixed && daysLeft > 0
+                ? `Đỉnh: ${fmtShort(Math.max(0, catRem))} (~${fmtShort(Math.floor(Math.max(0, catRem) / daysLeft))}/ngày)`
+                : `Đỉnh còn: ${fmtShort(Math.max(0, catRem))}`;
+            }
+          } else {
+            subText = spent > 0 ? `Tính chung vào hạn mức ${fmtShort(totalBudget)}` : 'Khoản linh hoạt (chung hạn mức tháng)';
+            rightHint = `Trần chung còn: ${fmtShort(monthLeftAll)}`;
+          }
+
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-sm">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${getCatColor(cat)}"></span>
+                  <span class="font-semibold text-[var(--foreground)] truncate">${esc(cat.name)}</span>
+                  ${cat.fixed ? `<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] shrink-0">Cố định</span>` : ''}
+                </div>
+                <div class="tabular-nums text-right shrink-0">
+                  <span class="font-bold text-[var(--foreground)]">${fmtShort(spent)}</span>
+                  ${hasCap ? `<span class="text-xs text-[var(--muted-foreground)]"> / ${fmtShort(budget)}</span>` : ''}
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, pct)}%; background:${barColor}"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
+                <span style="color:${subColor}">${subText}</span>
+                ${rightHint ? `<span class="text-[var(--muted-foreground)]">${rightHint}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Recent Transactions
+        document.getElementById('recentMonthTitle').textContent = mLabel;
+        const recentWrap = document.getElementById('recentTransactionsList');
+        const sortedTx = [...monthTx].sort((a, b) => (b.date.localeCompare(a.date) || b.id.localeCompare(a.id))).slice(0, 6);
+        if (!sortedTx.length) {
+          recentWrap.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">Chưa có khoản chi nào trong ${mLabel}. Nhập ở ô Ghi nhanh bên cạnh!</div>`;
+        } else {
+          recentWrap.innerHTML = sortedTx.map(t => txRowHtml(t)).join('');
+          bindTxDelete(recentWrap);
+        }
+
+        // Refresh live amount impact preview whenever category/month changes
+        if (typeof updateAmountPreview === 'function') updateAmountPreview();
+      }
+
+      function txRowHtml(t) {
+        const cat = getCategory(t.categoryId);
+        const dp = String(t.date).split('-');
+        const dateLabel = dp.length === 3 ? `${dp[2]}/${dp[1]}/${dp[0]}` : t.date;
+        return `
+          <div class="py-2.5 px-1 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${getCatColor(cat)}"></span>
+              <div class="min-w-0">
+                <div class="text-sm font-medium text-[var(--foreground)] truncate">
+                  ${esc(cat.name)}${t.note ? ` <span class="text-[var(--muted-foreground)] font-normal">· ${esc(t.note)}</span>` : ''}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${dateLabel}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-sm font-bold text-[var(--foreground)] tabular-nums">${fmtVND(t.amount)}</span>
+              <button type="button" data-del-tx="${esc(t.id)}" title="Xóa khoản chi"
+                class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] hover:bg-[var(--secondary)] transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindTxDelete(container) {
+        container.querySelectorAll('[data-del-tx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delTx;
+            const idx = state.transactions.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const removed = state.transactions.splice(idx, 1)[0];
+            saveState();
+            renderAll();
+            showToast(`Đã xóa ${fmtShort(removed.amount)}`, () => {
+              state.transactions.splice(idx, 0, removed);
+              saveState();
+              renderAll();
+            });
+          });
+        });
+      }
+
+      function addTransaction({ categoryId, amount, date, note }) {
+        const tx = { id: uid('tx'), categoryId, amount, date, note: (note || '').trim() };
+        state.transactions.push(tx);
+        saveState();
+        renderAll();
+        const cat = getCategory(categoryId);
+        showToast(`Đã lưu ${cat.name}: ${fmtVND(amount)}`, () => {
+          state.transactions = state.transactions.filter(t => t.id !== tx.id);
+          saveState();
+          renderAll();
+        });
+      }
+
+      // TAB 2: PLANNED ANNUAL (REAL-TIME SAVINGS + MONTHLY DEPOSITS + 10M JAR)
+      function renderPlanned() {
+        // 1. Real-time savings
+        const totalSaved = getTotalSavedRealtime();
+        const goal = state.goalAmount || 200000000;
+        const pct = Math.max(0, Math.min(100, (totalSaved / goal) * 100));
+        const rem = goal - totalSaved;
+        const savedMonths = getSavedMonthsCount();
+        const remainingMonths = Math.max(0, 12 - savedMonths);
+
+        document.getElementById('rtSavedAmount').textContent = fmtVND(totalSaved);
+        document.getElementById('rtGoalAmount').textContent = fmtVND(goal);
+        document.getElementById('rtSavedPct').textContent = `${pct.toFixed(1).replace(/\.0$/, '')}%`;
+        document.getElementById('rtSavedBar').style.width = `${pct}%`;
+        document.getElementById('rtSavedBar').style.background = totalSaved >= goal ? 'var(--success)' : 'var(--primary)';
+
+        const noteEl = document.getElementById('rtSavedNote');
+        if (rem <= 0) {
+          noteEl.textContent = `Đã vượt mục tiêu ${fmtVND(Math.abs(rem))}`;
+          noteEl.style.color = 'var(--success)';
+        } else {
+          noteEl.textContent = `Còn thiếu ${fmtVND(rem)}`;
+          noteEl.style.color = 'var(--muted-foreground)';
+        }
+
+        const paceEl = document.getElementById('rtPaceHint');
+        if (rem <= 0) {
+          paceEl.textContent = 'Chúc mừng bạn đã đạt mục tiêu tiết kiệm năm 2027!';
+        } else if (remainingMonths > 0) {
+          paceEl.textContent = `Để đạt đủ ${fmtShort(goal)}: cần gửi trung bình ~${fmtVND(rem / remainingMonths)}/tháng cho ${remainingMonths} tháng chưa gửi.`;
+        } else {
+          paceEl.textContent = `Đã nhập đủ 12 tháng nhưng còn thiếu ${fmtVND(rem)} so với mục tiêu ${fmtShort(goal)}.`;
+        }
+
+        // 2. Monthly savings deposits grid
+        document.getElementById('savingsMonthsCount').textContent = `${savedMonths}/12 tháng`;
+        const depositSelect = document.getElementById('saveDepositMonth');
+        if (!depositSelect.dataset.userTouched) depositSelect.value = state.selectedMonth;
+
+        const grid = document.getElementById('monthlySavingsGrid');
+        grid.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const m = i + 1;
+          const mk = monthKey(m);
+          const val = getMonthSaving(mk);
+          const isCur = mk === state.selectedMonth;
+          return `
+            <button type="button" data-edit-save="${mk}"
+              class="text-left p-3 rounded-xl border transition cursor-pointer ${
+                val > 0
+                  ? 'bg-[var(--background)] border-[var(--primary)]/50 hover:border-[var(--primary)]'
+                  : (isCur ? 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]')
+              }">
+              <div class="flex items-center justify-between gap-1 text-xs">
+                <span class="font-medium text-[var(--muted-foreground)]">Tháng ${m}</span>
+                ${val > 0 ? `<svg class="w-3.5 h-3.5 text-[var(--success)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>` : ''}
+              </div>
+              <div class="mt-1 text-sm font-bold tabular-nums ${val > 0 ? 'text-[var(--foreground)]' : 'text-[var(--placeholder)]'}">
+                ${val > 0 ? fmtShort(val) : 'Chưa gửi'}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-edit-save]').forEach(btn => {
+          btn.addEventListener('click', () => openEditSavingModal(btn.dataset.editSave));
+        });
+
+        // 3. Planned Spending Jar 2027 (10tr)
+        const jarLimit = Number(state.plannedJarLimit) || 10000000;
+        const totalEst = getTotalPlannedEst();
+        const totalActual = getTotalPlannedActual();
+        const doneCount = state.planned.filter(p => p.done).length;
+        const jarRem = jarLimit - totalActual;
+        const estPct = jarLimit > 0 ? Math.min(100, (totalEst / jarLimit) * 100) : 0;
+        const actPct = jarLimit > 0 ? Math.min(100, (totalActual / jarLimit) * 100) : 0;
+
+        document.getElementById('jarLimitChipText').textContent = fmtShort(jarLimit);
+        document.getElementById('jarActualBig').textContent = fmtVND(totalActual);
+        document.getElementById('jarLimitBig').textContent = fmtVND(jarLimit);
+        document.getElementById('jarEstText').textContent = fmtVND(totalEst);
+        document.getElementById('jarDoneCount').textContent = `${doneCount}/${state.planned.length} khoản đã chi`;
+
+        const estBar = document.getElementById('jarEstBar');
+        const actBar = document.getElementById('jarActualBar');
+        estBar.style.width = `${estPct}%`;
+        actBar.style.width = `${actPct}%`;
+
+        const statusEl = document.getElementById('jarStatusText');
+        if (totalActual > jarLimit) {
+          actBar.style.background = 'var(--error)';
+          statusEl.style.color = 'var(--error)';
+          statusEl.textContent = `Vượt hũ ${fmtVND(totalActual - jarLimit)}`;
+        } else if (totalEst > jarLimit) {
+          actBar.style.background = 'var(--warning)';
+          statusEl.style.color = 'var(--warning)';
+          statusEl.textContent = `Dự kiến vượt hũ ${fmtShort(totalEst - jarLimit)}`;
+        } else {
+          actBar.style.background = 'var(--chart-4)';
+          statusEl.style.color = 'var(--muted-foreground)';
+          statusEl.textContent = `Còn ${fmtVND(jarRem)} trong hũ`;
+        }
+
+        const list = document.getElementById('plannedList');
+        if (!state.planned.length) {
+          list.innerHTML = `<div class="p-6 text-center text-sm text-[var(--muted-foreground)]">Chưa có khoản nào trong hũ ${fmtShort(jarLimit)}. Bấm các nút gợi ý phía trên hoặc tự thêm khoản chi có kế hoạch.</div>`;
+          return;
+        }
+        const sorted = [...state.planned].sort((a, b) => Number(a.month) - Number(b.month));
+        list.innerHTML = sorted.map(p => {
+          const valShown = p.done ? (Number(p.actual || p.estimated) || 0) : (Number(p.estimated) || 0);
+          return `
+            <div class="px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <input type="checkbox" data-toggle-plan="${esc(p.id)}" ${p.done ? 'checked' : ''}
+                  class="mt-1 w-4 h-4 accent-[var(--primary)] cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold ${p.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'} truncate">${esc(p.title)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">Dự kiến T${p.month}</span>
+                    ${p.done ? `<span style="color:var(--success)">Đã chi</span>` : ''}
+                    ${p.note ? `<span>· ${esc(p.note)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="text-right tabular-nums mr-1">
+                  <div class="text-sm font-bold text-[var(--foreground)]">${fmtVND(valShown)}</div>
+                  ${p.done && Number(p.actual) && Number(p.actual) !== Number(p.estimated)
+                    ? `<div class="text-xs text-[var(--muted-foreground)]">KH: ${fmtShort(p.estimated)}</div>` : ''}
+                </div>
+                <button type="button" data-edit-plan="${esc(p.id)}" title="Sửa"
+                  class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button type="button" data-del-plan="${esc(p.id)}" title="Xóa"
+                  class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] hover:bg-[var(--secondary)] transition cursor-pointer">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-toggle-plan]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const p = state.planned.find(item => item.id === cb.dataset.togglePlan);
+            if (!p) return;
+            p.done = cb.checked;
+            if (p.done && !p.actual) p.actual = p.estimated;
+            saveState();
+            renderAll();
+          });
+        });
+
+        list.querySelectorAll('[data-del-plan]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = state.planned.findIndex(item => item.id === btn.dataset.delPlan);
+            if (idx === -1) return;
+            const removed = state.planned.splice(idx, 1)[0];
+            saveState();
+            renderAll();
+            showToast(`Đã xóa "${removed.title}"`, () => {
+              state.planned.splice(idx, 0, removed);
+              saveState();
+              renderAll();
+            });
+          });
+        });
+
+        list.querySelectorAll('[data-edit-plan]').forEach(btn => {
+          btn.addEventListener('click', () => openEditPlanModal(btn.dataset.editPlan));
+        });
+      }
+
+      function openEditSavingModal(key) {
+        const modal = document.getElementById('editModal');
+        const form = document.getElementById('editModalForm');
+        const cur = getMonthSaving(key);
+        document.getElementById('editModalTitle').textContent = `Gửi tiết kiệm ${monthLabel(key)}`;
+        form.innerHTML = `
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1">Số tiền đã gửi (VD: 15tr, 16.7tr, 20tr. Để 0 hoặc trống để xóa)</label>
+            <input name="amount" type="text" inputmode="decimal" value="${cur > 0 ? cur : ''}" placeholder="VD: 16.7tr"
+              class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-m-preset="15000000" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer tabular-nums">15tr</button>
+            <button type="button" data-m-preset="16700000" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer tabular-nums">16,7tr</button>
+            <button type="button" data-m-preset="18000000" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer tabular-nums">18tr</button>
+            <button type="button" data-m-preset="20000000" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer tabular-nums">20tr</button>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancelEditBtn" class="px-3.5 py-2 text-sm rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">Hủy</button>
+            <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Lưu</button>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        const inp = form.querySelector('input[name="amount"]');
+        inp.focus();
+        form.querySelectorAll('[data-m-preset]').forEach(b => {
+          b.onclick = () => { inp.value = b.dataset.mPreset; };
+        });
+        document.getElementById('cancelEditBtn').onclick = () => modal.classList.add('hidden');
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const val = parseExactOrShortcutVND(inp.value);
+          if (val > 0) state.monthlySavings[key] = val;
+          else delete state.monthlySavings[key];
+          saveState();
+          modal.classList.add('hidden');
+          renderAll();
+          showToast(val > 0 ? `Đã lưu tiết kiệm ${monthLabel(key)}: ${fmtShort(val)}` : `Đã xóa khoản tiết kiệm ${monthLabel(key)}`);
+        };
+      }
+
+      function openEditJarLimitModal() {
+        const modal = document.getElementById('editModal');
+        const form = document.getElementById('editModalForm');
+        document.getElementById('editModalTitle').textContent = 'Chỉnh hạn mức hũ chi tiêu kế hoạch 2027';
+        form.innerHTML = `
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1">Số tiền hũ (VD: 10tr, 15tr, 10000000)</label>
+            <input name="limit" type="text" inputmode="decimal" required value="${state.plannedJarLimit}"
+              class="w-full px-3 py-2 text-sm font-semibold rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancelEditBtn" class="px-3.5 py-2 text-sm rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">Hủy</button>
+            <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Lưu</button>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        document.getElementById('cancelEditBtn').onclick = () => modal.classList.add('hidden');
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const val = parseExactOrShortcutVND(form.querySelector('input[name="limit"]').value);
+          if (val <= 0) return;
+          state.plannedJarLimit = val;
+          saveState();
+          modal.classList.add('hidden');
+          renderAll();
+          showToast(`Đã cập nhật hũ kế hoạch: ${fmtShort(val)}`);
+        };
+      }
+
+      function openEditPlanModal(id) {
+        const p = state.planned.find(item => item.id === id);
+        if (!p) return;
+        const modal = document.getElementById('editModal');
+        const form = document.getElementById('editModalForm');
+        document.getElementById('editModalTitle').textContent = 'Chỉnh sửa khoản trong hũ';
+        form.innerHTML = `
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1">Tên khoản</label>
+            <input name="title" type="text" required value="${esc(p.title)}" class="w-full px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">Dự kiến (VNĐ)</label>
+              <input name="estimated" type="text" inputmode="decimal" required value="${p.estimated}" class="w-full px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">Thực chi (nếu đã chi)</label>
+              <input name="actual" type="text" inputmode="decimal" value="${p.actual || ''}" placeholder="${p.estimated}" class="w-full px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1">Tháng dự kiến</label>
+            <select name="month" class="w-full px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${Number(p.month) === i + 1 ? 'selected' : ''}>Tháng ${i + 1}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1">Ghi chú</label>
+            <input name="note" type="text" value="${esc(p.note || '')}" class="w-full px-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancelEditBtn" class="px-3.5 py-2 text-sm rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">Hủy</button>
+            <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Lưu</button>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        document.getElementById('cancelEditBtn').onclick = () => modal.classList.add('hidden');
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          p.title = String(fd.get('title')).trim();
+          p.estimated = parseExactOrShortcutVND(fd.get('estimated'));
+          const actRaw = String(fd.get('actual') || '').trim();
+          p.actual = actRaw ? parseExactOrShortcutVND(actRaw) : (p.done ? p.estimated : 0);
+          p.month = Number(fd.get('month')) || 1;
+          p.note = String(fd.get('note') || '').trim();
+          saveState();
+          modal.classList.add('hidden');
+          renderAll();
+          showToast('Đã cập nhật khoản dự kiến');
+        };
+      }
+
+      // TAB 3: REPORTS
+      function renderReports() {
+        const key = state.selectedMonth;
+        const mNum = parseMonthNum(key);
+        const mLabel = monthLabel(key);
+        const totalBudget = getTotalMonthlyBudget();
+        const yearTx = getTotalYearTxSpent();
+        const yearPlannedActual = getTotalPlannedActual();
+        const yearPlannedEst = getTotalPlannedEst();
+        const jarLimit = Number(state.plannedJarLimit) || 10000000;
+        const totalSaved = getTotalSavedRealtime();
+        const goal = Number(state.goalAmount) || 200000000;
+
+        document.getElementById('repYearSpent').textContent = fmtVND(yearTx);
+        document.getElementById('repYearSpentSub').textContent = `/ ${fmtVND(totalBudget * 12)} hạn mức năm`;
+        document.getElementById('repJarSpent').textContent = fmtVND(yearPlannedActual);
+        document.getElementById('repJarSub').textContent = `KH: ${fmtShort(yearPlannedEst)} / ${fmtShort(jarLimit)}`;
+        document.getElementById('repYearSaved').textContent = fmtVND(totalSaved);
+        document.getElementById('repYearGap').textContent = `/ ${fmtVND(goal)} mục tiêu`;
+
+        // Build 12-month data
+        let runningSav = 0;
+        const months = Array.from({ length: 12 }, (_, i) => {
+          const m = i + 1;
+          const mk = monthKey(m);
+          const reg = getMonthSpent(mk);
+          const planDone = getMonthPlannedActual(m);
+          const planPend = getMonthPlannedEstPending(m);
+          const sav = getMonthSaving(mk);
+          runningSav += sav;
+          return { m, key: mk, reg, planDone, planPend, sav, cumSav: runningSav, total: reg + planDone + planPend };
+        });
+
+        // ACTIONABLE ANALYSIS & ADJUSTMENT CARDS
+        document.getElementById('repAdviceMonthTitle').textContent = mLabel;
+        const advice = [];
+        const mTx = getMonthTx(key);
+        const mSpent = getMonthSpent(key);
+        const daysLeft = getDaysLeftInMonth(key);
+        const flexCats = state.categories.filter(c => (Number(c.budget) || 0) === 0);
+        const flexSpent = mTx.filter(t => flexCats.some(fc => fc.id === t.categoryId)).reduce((s, t) => s + t.amount, 0);
+        const unloggedFixed = state.categories.filter(c => c.fixed && c.budget > 0).filter(c => {
+          const s = mTx.filter(t => t.categoryId === c.id).reduce((a, b) => a + b.amount, 0);
+          return s < c.budget;
+        });
+        const unloggedFixedSum = unloggedFixed.reduce((s, c) => {
+          const paid = mTx.filter(t => t.categoryId === c.id).reduce((a, b) => a + b.amount, 0);
+          return s + Math.max(0, c.budget - paid);
+        }, 0);
+        const remainingMonthsYear = Math.max(1, 13 - mNum);
+
+        // Card A: Monthly Budget Control (6tr)
+        if (mSpent > totalBudget && totalBudget > 0) {
+          const over = mSpent - totalBudget;
+          const perNext = Math.ceil(over / Math.max(1, 12 - mNum));
+          advice.push({
+            tone: 'error',
+            badge: 'Cần giảm',
+            title: `Chi tháng ${mLabel} vượt hạn mức ${fmtShort(over)}`,
+            body: `Đã tiêu ${fmtVND(mSpent)} / ${fmtVND(totalBudget)}. Để không lệch quỹ năm, tháng sau nên siết bớt <strong>Mua sắm cá nhân / Phát sinh khác</strong> khoảng <strong>${fmtVND(over)}</strong>${mNum < 12 ? ` (hoặc chia đều giảm ~${fmtShort(perNext)}/tháng còn lại)` : ''}.`
+          });
+        } else if (unloggedFixedSum > 0 && mSpent + unloggedFixedSum > totalBudget) {
+          const gap = (mSpent + unloggedFixedSum) - totalBudget;
+          const names = unloggedFixed.map(c => `${c.name} (${fmtShort(c.budget)})`).join(', ');
+          advice.push({
+            tone: 'error',
+            badge: 'Cảnh báo',
+            title: `Chưa ghi khoản cố định ${names}`,
+            body: `Nếu cộng thêm khoản cố định chưa ghi (${fmtShort(unloggedFixedSum)}), tổng tháng ${mLabel} sẽ lên <strong>${fmtVND(mSpent + unloggedFixedSum)}</strong> — vượt trần ${fmtShort(totalBudget)} mất <strong>${fmtShort(gap)}</strong>. Hãy ngưng chi mua sắm/phát sinh trong tháng này.`
+          });
+        } else if (flexSpent > 0) {
+          const realLeft = Math.max(0, totalBudget - mSpent - unloggedFixedSum);
+          advice.push({
+            tone: 'warning',
+            badge: 'Cân đối',
+            title: `Phát sinh khác đang chiếm ${fmtShort(flexSpent)} trong ${fmtShort(totalBudget)}`,
+            body: `Vì tính chung vào trần tháng, phần còn lại thực tế cho các khoản chưa chi là <strong>${fmtVND(realLeft)}</strong>${unloggedFixedSum > 0 ? ` (đã trừ khoản cố định chưa ghi ${fmtShort(unloggedFixedSum)})` : ''} — trung bình tối đa <strong>~${fmtVND(Math.floor(realLeft / daysLeft))}/ngày</strong>.`
+          });
+        } else {
+          const realLeft = Math.max(0, totalBudget - mSpent - unloggedFixedSum);
+          advice.push({
+            tone: mSpent / Math.max(1, totalBudget) >= 0.75 ? 'warning' : 'success',
+            badge: mSpent / Math.max(1, totalBudget) >= 0.75 ? 'Sắp chạm trần' : 'Ổn định',
+            title: `Kiểm soát tốt hạn mức ${mLabel}`,
+            body: `Đã chi ${fmtVND(mSpent)} / ${fmtVND(totalBudget)}. ${unloggedFixedSum > 0 ? `Còn ${fmtShort(unloggedFixedSum)} cố định chưa ghi; phần linh hoạt tối đa là <strong>${fmtVND(realLeft)}</strong>` : `Phần còn lại được chi tối đa là <strong>${fmtVND(realLeft)}</strong>`} (~${fmtShort(Math.floor(realLeft / daysLeft))}/ngày).`
+          });
+        }
+
+        // Card B: Variable Category Specific Check
+        const overCats = state.categories
+          .filter(c => c.budget > 0 && !c.fixed)
+          .map(c => ({ c, s: mTx.filter(t => t.categoryId === c.id).reduce((a, b) => a + b.amount, 0) }))
+          .filter(x => x.s >= x.c.budget * 0.75);
+        if (overCats.length > 0) {
+          const lines = overCats.map(({ c, s }) => s > c.budget
+            ? `${esc(c.name)} vượt <strong>${fmtShort(s - c.budget)}</strong>`
+            : `${esc(c.name)} đã dùng <strong>${Math.round((s / c.budget) * 100)}%</strong> (còn ${fmtShort(c.budget - s)})`
+          );
+          advice.push({
+            tone: overCats.some(x => x.s > x.c.budget) ? 'error' : 'warning',
+            badge: 'Hạng mục',
+            title: 'Nhắc nhở hạng mục dễ vượt trần',
+            body: `${lines.join(' · ')}. Nên chuyển sang ăn uống/mua sắm tiết chế và kiểm tra nút <strong>Ghi đỉnh</strong> ở tab Ghi nhanh trước khi chi thêm.`
+          });
+        } else {
+          // Next month or current month jar alert inside slot 2 if no category alert
+          const curItems = getMonthPlannedItems(mNum);
+          const nextItems = mNum < 12 ? getMonthPlannedItems(mNum + 1) : [];
+          if (curItems.length > 0 || nextItems.length > 0) {
+            const parts = [];
+            if (curItems.length > 0) {
+              const curSum = curItems.reduce((s, p) => s + (p.done ? (p.actual || p.estimated) : p.estimated), 0);
+              parts.push(`<strong>${mLabel}</strong>: ${curItems.map(p => esc(p.title)).join(', ')} (${fmtShort(curSum)})`);
+            }
+            if (nextItems.length > 0) {
+              const nxtSum = nextItems.reduce((s, p) => s + (p.done ? (p.actual || p.estimated) : p.estimated), 0);
+              parts.push(`<strong>T${mNum + 1}</strong> sắp tới: ${nextItems.map(p => esc(p.title)).join(', ')} (${fmtShort(nxtSum)})`);
+            }
+            advice.push({
+              tone: 'info',
+              badge: 'Hũ 10tr',
+              title: 'Khoản dự kiến gần đây cần chuẩn bị tiền mặt',
+              body: `${parts.join(' · ')}. Tách riêng từ hũ kế hoạch, không rút vào quỹ tiết kiệm ${fmtShort(goal)}.`
+            });
+          } else {
+            const recMonthlyJar = Math.ceil(Math.max(0, jarLimit - yearPlannedActual) / remainingMonthsYear);
+            advice.push({
+              tone: 'info',
+              badge: 'Hũ 10tr',
+              title: `Chưa có khoản dự kiến trong ${mLabel}`,
+              body: `Bạn nên đều đặn trích khoảng <strong>${fmtVND(recMonthlyJar)}/tháng</strong> vào hũ kế hoạch 2027 (${fmtShort(jarLimit)}) để khi phát sinh dịp lễ/du lịch/xe cộ không bị hụt tiền.`
+            });
+          }
+        }
+
+        // Card C: Planned Jar 10M Health
+        const jarOverEst = yearPlannedEst - jarLimit;
+        const jarOverAct = yearPlannedActual - jarLimit;
+        if (jarOverAct > 0) {
+          advice.push({
+            tone: 'error',
+            badge: 'Hũ kế hoạch',
+            title: `Hũ ${fmtShort(jarLimit)} đã vượt thực chi ${fmtShort(jarOverAct)}`,
+            body: `Để bù lại mà không ảnh hưởng mục tiêu ${fmtShort(goal)}, gợi ý giảm chi tháng (Mua sắm cá nhân) khoảng <strong>${fmtVND(Math.ceil(jarOverAct / remainingMonthsYear))}/tháng</strong> trong ${remainingMonthsYear} tháng còn lại.`
+          });
+        } else if (jarOverEst > 0) {
+          advice.push({
+            tone: 'warning',
+            badge: 'Hũ kế hoạch',
+            title: `Dự kiến kế hoạch vượt hũ ${fmtShort(jarOverEst)}`,
+            body: `Tổng dự kiến là <strong>${fmtVND(yearPlannedEst)}</strong> / ${fmtVND(jarLimit)}. Nên cắt giảm các khoản ít ưu tiên ~${fmtShort(jarOverEst)}, hoặc bù đều <strong>${fmtVND(Math.ceil(jarOverEst / remainingMonthsYear))}/tháng</strong> từ chi tiêu cá nhân.`
+          });
+        } else {
+          const pendingJar = Math.max(0, state.planned.filter(p => !p.done).reduce((s, p) => s + (Number(p.estimated) || 0), 0));
+          const roomJar = jarLimit - yearPlannedEst;
+          advice.push({
+            tone: 'success',
+            badge: 'Hũ kế hoạch',
+            title: `Hũ ${fmtShort(jarLimit)} đang trong tầm kiểm soát`,
+            body: `Đã lên kế hoạch <strong>${fmtShort(yearPlannedEst)}</strong>, còn trống <strong>${fmtVND(roomJar)}</strong>. ${pendingJar > 0 ? `Phần chưa chi (${fmtShort(pendingJar)}) nên trích ~${fmtShort(Math.ceil(pendingJar / remainingMonthsYear))}/tháng.` : `Nên trích dự phòng ~${fmtShort(Math.ceil(jarLimit / 12))}/tháng.`}`
+          });
+        }
+
+        // Card D: 200M Savings Pace
+        const expectedAtMonth = (goal / 12) * mNum;
+        const savedMonths = getSavedMonthsCount();
+        const unsavedMonths = Math.max(0, 12 - savedMonths);
+        const remGoal = goal - totalSaved;
+        if (remGoal <= 0) {
+          advice.push({
+            tone: 'success',
+            badge: 'Hoàn thành',
+            title: `Đã cán đích mục tiêu ${fmtShort(goal)}!`,
+            body: `Tổng đã tiết kiệm real-time là <strong>${fmtVND(totalSaved)}</strong> (vượt ${fmtVND(Math.abs(remGoal))}). Có thể giữ vững kỷ luật để tạo quỹ dự phòng lớn hơn.`
+          });
+        } else if (totalSaved >= expectedAtMonth) {
+          const paceNeed = unsavedMonths > 0 ? Math.ceil(remGoal / unsavedMonths) : remGoal;
+          advice.push({
+            tone: 'success',
+            badge: 'Đúng nhịp',
+            title: `Tiết kiệm đang vượt mốc ${mLabel} (+${fmtShort(totalSaved - expectedAtMonth)})`,
+            body: `Mốc kỳ vọng hết ${mLabel} là ${fmtShort(expectedAtMonth)}, bạn đã gửi <strong>${fmtVND(totalSaved)}</strong>. ${unsavedMonths > 0 ? `Chỉ cần duy trì ~<strong>${fmtVND(paceNeed)}/tháng</strong> cho ${unsavedMonths} tháng còn lại.` : ''}`
+          });
+        } else {
+          const behind = expectedAtMonth - totalSaved;
+          const paceNeed = unsavedMonths > 0 ? Math.ceil(remGoal / unsavedMonths) : remGoal;
+          advice.push({
+            tone: 'warning',
+            badge: 'Cần tăng tốc',
+            title: `Chậm hơn mốc ${mLabel} khoảng ${fmtShort(behind)}`,
+            body: `Để kịp đích <strong>${fmtShort(goal)}</strong> cuối năm, cần gửi trung bình <strong>${fmtVND(paceNeed)}/tháng</strong> trong ${unsavedMonths > 0 ? `${unsavedMonths} tháng chưa gửi` : 'các khoản bổ sung'}. Hãy kiểm tra các khoản có thể siết ở mục chi tiêu tháng.`
+          });
+        }
+
+        const toneStyles = {
+          error: { color: 'var(--error)', bg: 'var(--background)' },
+          warning: { color: 'var(--warning)', bg: 'var(--background)' },
+          success: { color: 'var(--success)', bg: 'var(--background)' },
+          info: { color: 'var(--link)', bg: 'var(--background)' }
+        };
+        document.getElementById('repAdviceList').innerHTML = advice.map(a => {
+          const ts = toneStyles[a.tone] || toneStyles.info;
+          return `
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-[var(--foreground)] leading-snug">${a.title}</span>
+                <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] whitespace-nowrap" style="color:${ts.color}">${a.badge}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${a.body}</p>
+            </div>
+          `;
+        }).join('');
+
+        // CHART 1: 12-Month Spending + Planned Projection
+        const maxVal = Math.max(totalBudget * 1.25, ...months.map(d => d.total), 1000000);
+        const W = 620, H = 220, padL = 46, padR = 10, padT = 18, padB = 30;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+        const barStep = chartW / 12;
+        const barW = Math.min(26, barStep * 0.56);
+        const yScale = v => padT + chartH - (v / maxVal) * chartH;
+        const budgetY = yScale(totalBudget);
+
+        const barsSvg = months.map((d, idx) => {
+          const x = padL + idx * barStep + (barStep - barW) / 2;
+          const regH = (d.reg / maxVal) * chartH;
+          const planDoneH = (d.planDone / maxVal) * chartH;
+          const planPendH = (d.planPend / maxVal) * chartH;
+          const regY = padT + chartH - regH;
+          const planDoneY = regY - planDoneH;
+          const planPendY = planDoneY - planPendH;
+          const isSel = d.m === mNum;
+          return `
+            <g>
+              ${isSel ? `<rect x="${padL + idx * barStep + 2}" y="${padT}" width="${barStep - 4}" height="${chartH}" rx="4" fill="var(--secondary)" opacity="0.55" />` : ''}
+              <rect x="${x}" y="${regY}" width="${barW}" height="${Math.max(0, regH)}" rx="3" fill="var(--chart-1)">
+                <title>T${d.m}: Chi tháng ${fmtVND(d.reg)}</title>
+              </rect>
+              <rect x="${x}" y="${planDoneY}" width="${barW}" height="${Math.max(0, planDoneH)}" rx="2" fill="var(--chart-4)">
+                <title>T${d.m}: Hũ KH đã chi ${fmtVND(d.planDone)}</title>
+              </rect>
+              ${planPendH > 0 ? `
+                <rect x="${x}" y="${planPendY}" width="${barW}" height="${planPendH}" rx="2" fill="var(--chart-4)" fill-opacity="0.28" stroke="var(--chart-4)" stroke-width="1" stroke-dasharray="2 2">
+                  <title>T${d.m}: Hũ KH dự kiến ${fmtVND(d.planPend)}</title>
+                </rect>
+              ` : ''}
+              <text x="${x + barW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="${isSel ? '700' : '400'}" fill="${isSel ? 'var(--foreground)' : 'var(--muted-foreground)'}">T${d.m}</text>
+            </g>
+          `;
+        }).join('');
+
+        const gridSvg = [0, maxVal * 0.5, maxVal].map(v => {
+          const y = yScale(v);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />
+            <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${fmtShort(v)}</text>
+          `;
+        }).join('');
+
+        document.getElementById('monthlyChartContainer').innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto" role="img" aria-label="Biểu đồ chi tiêu 12 tháng">
+            ${gridSvg}
+            <line x1="${padL}" y1="${budgetY}" x2="${W - padR}" y2="${budgetY}" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="${W - padR}" y="${budgetY - 5}" text-anchor="end" font-size="12" fill="var(--warning)">Hạn mức ${fmtShort(totalBudget)}</text>
+            ${barsSvg}
+          </svg>
+        `;
+
+        // CHART 2: Cumulative Savings 200M Line Chart
+        const sMax = Math.max(goal * 1.05, totalSaved * 1.05, 10000000);
+        const SW = 420, SH = 220, sPadL = 48, sPadR = 14, sPadT = 18, sPadB = 30;
+        const scW = SW - sPadL - sPadR;
+        const scH = SH - sPadT - sPadB;
+        const sx = i => sPadL + (i / 11) * scW;
+        const sy = v => sPadT + scH - (v / sMax) * scH;
+
+        const targetPts = months.map((d, i) => `${sx(i).toFixed(1)},${sy((goal / 12) * d.m).toFixed(1)}`).join(' ');
+        // Show actual line up to the latest saved month (or selected month if none saved)
+        let lastSavedIdx = -1;
+        months.forEach((d, i) => { if (d.sav > 0) lastSavedIdx = i; });
+        const actualSlice = lastSavedIdx >= 0 ? months.slice(0, lastSavedIdx + 1) : [];
+        const actualPts = actualSlice.map((d, i) => `${sx(i).toFixed(1)},${sy(d.cumSav).toFixed(1)}`).join(' ');
+        const actualDots = actualSlice.map((d, i) => `
+          <circle cx="${sx(i).toFixed(1)}" cy="${sy(d.cumSav).toFixed(1)}" r="3.5" fill="var(--primary)">
+            <title>Hết T${d.m}: Lũy kế ${fmtVND(d.cumSav)} / mốc ${fmtVND((goal / 12) * d.m)}</title>
+          </circle>
+        `).join('');
+        const sGrid = [0, sMax * 0.5, goal].map(v => `
+          <line x1="${sPadL}" y1="${sy(v).toFixed(1)}" x2="${SW - sPadR}" y2="${sy(v).toFixed(1)}" stroke="var(--border)" stroke-width="1" />
+          <text x="${sPadL - 6}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${fmtShort(v)}</text>
+        `).join('');
+        const sXLabels = [0, 2, 5, 8, 11].map(i => `
+          <text x="${sx(i).toFixed(1)}" y="${SH - 10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">T${i + 1}</text>
+        `).join('');
+
+        document.getElementById('savingsTrendChartContainer').innerHTML = `
+          <svg viewBox="0 0 ${SW} ${SH}" class="w-full min-w-[300px] h-auto" role="img" aria-label="Biểu đồ lộ trình tích lũy 200 triệu">
+            ${sGrid}
+            <polyline fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 4" points="${targetPts}" />
+            ${actualSlice.length > 0
+              ? `<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${actualPts}" />${actualDots}`
+              : `<text x="${SW / 2 + 12}" y="${SH / 2}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Chưa ghi khoản gửi tiết kiệm tháng nào</text>`
+            }
+            ${sXLabels}
+          </svg>
+        `;
+
+        // PLANNED JAR 10M MONTHLY ANALYSIS
+        const jarWrap = document.getElementById('repJarAnalysisContainer');
+        const itemsByMonth = months.map(d => ({ m: d.m, items: getMonthPlannedItems(d.m) })).filter(x => x.items.length > 0);
+        const jarRoom = jarLimit - yearPlannedEst;
+        const jarSummaryBar = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums">
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">Hạn mức hũ</div>
+              <div class="text-sm font-bold text-[var(--foreground)] mt-0.5">${fmtVND(jarLimit)}</div>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">Đã lên kế hoạch</div>
+              <div class="text-sm font-bold mt-0.5" style="color:${yearPlannedEst > jarLimit ? 'var(--error)' : 'var(--foreground)'}">${fmtVND(yearPlannedEst)}</div>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">Đã chi thực tế</div>
+              <div class="text-sm font-bold text-[var(--foreground)] mt-0.5">${fmtVND(yearPlannedActual)}</div>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+              <div class="text-[var(--muted-foreground)]">${jarRoom >= 0 ? 'Còn trống trong hũ' : 'Vượt hũ kế hoạch'}</div>
+              <div class="text-sm font-bold mt-0.5" style="color:${jarRoom >= 0 ? 'var(--success)' : 'var(--error)'}">${fmtVND(Math.abs(jarRoom))}</div>
+            </div>
+          </div>
+        `;
+        if (!itemsByMonth.length) {
+          jarWrap.innerHTML = jarSummaryBar + `<div class="py-3 text-center text-xs text-[var(--muted-foreground)]">Chưa có khoản nào trong hũ kế hoạch 2027. Hãy thêm ở tab <strong>Kế hoạch năm</strong> để báo cáo phân tích theo tháng!</div>`;
+        } else {
+          jarWrap.innerHTML = jarSummaryBar + `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${itemsByMonth.map(({ m, items }) => {
+                const mSum = items.reduce((s, p) => s + (p.done ? (p.actual || p.estimated) : p.estimated), 0);
+                const mPct = jarLimit > 0 ? Math.min(100, (mSum / jarLimit) * 100) : 0;
+                const isCurM = m === mNum;
+                return `
+                  <div class="rounded-xl border ${isCurM ? 'border-[var(--primary)]' : 'border-[var(--border)]'} bg-[var(--background)] p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-bold text-[var(--foreground)]">Tháng ${m}${isCurM ? ' · Hiện xem' : ''}</span>
+                      <span class="font-semibold tabular-nums text-[var(--foreground)]">${fmtShort(mSum)} (${mPct.toFixed(0)}%)</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${mPct}%; background:var(--chart-4)"></div>
+                    </div>
+                    <div class="space-y-0.5 pt-0.5">
+                      ${items.map(p => `
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                          <span class="truncate ${p.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(p.title)}</span>
+                          <span class="tabular-nums shrink-0 text-[var(--muted-foreground)]">${fmtShort(p.done ? (p.actual || p.estimated) : p.estimated)}${p.done ? ' ✓' : ''}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // Category breakdown
+        const catBreak = document.getElementById('categoryBreakdownContainer');
+        const totalAll = yearTx + yearPlannedActual;
+        if (totalAll === 0) {
+          catBreak.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">Chưa có dữ liệu chi tiêu năm ${state.year}.</div>`;
+        } else {
+          const rows = state.categories.map(cat => {
+            const sum = state.transactions.filter(t => t.categoryId === cat.id && t.date.startsWith(String(state.year))).reduce((s, t) => s + t.amount, 0);
+            return { name: cat.name, sum, color: getCatColor(cat) };
+          }).filter(r => r.sum > 0);
+          if (yearPlannedActual > 0) rows.push({ name: 'Hũ kế hoạch 2027', sum: yearPlannedActual, color: 'var(--chart-4)' });
+          rows.sort((a, b) => b.sum - a.sum);
+          catBreak.innerHTML = rows.map(r => {
+            const p = totalAll > 0 ? (r.sum / totalAll) * 100 : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="flex items-center gap-2 text-[var(--foreground)] font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:${r.color}"></span>${esc(r.name)}
+                  </span>
+                  <span class="tabular-nums text-xs"><strong class="text-[var(--foreground)]">${fmtVND(r.sum)}</strong> <span class="text-[var(--muted-foreground)]">(${p.toFixed(0)}%)</span></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${p}%; background:${r.color}"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Table (5 columns including cumulative savings)
+        const tbody = document.getElementById('monthlyTableBody');
+        tbody.innerHTML = months.map(d => {
+          const isCur = d.m === mNum;
+          const khText = (d.planDone > 0 && d.planPend > 0)
+            ? `${fmtShort(d.planDone)} <span class="text-xs opacity-70">(+${fmtShort(d.planPend)})</span>`
+            : (d.planDone > 0 ? fmtShort(d.planDone) : (d.planPend > 0 ? `<span class="opacity-70">DK ${fmtShort(d.planPend)}</span>` : '—'));
+          return `
+            <tr class="${isCur ? 'bg-[var(--secondary)]/60' : 'hover:bg-[var(--secondary)]/40'} transition">
+              <td class="px-3.5 py-2 font-medium text-[var(--foreground)] whitespace-nowrap">T${d.m}${isCur ? ' •' : ''}</td>
+              <td class="px-2.5 py-2 text-right whitespace-nowrap" style="color:${d.reg > totalBudget && totalBudget > 0 ? 'var(--error)' : 'var(--foreground)'}">
+                ${d.reg > 0 ? fmtShort(d.reg) : '—'}
+              </td>
+              <td class="px-2.5 py-2 text-right text-[var(--muted-foreground)] whitespace-nowrap">${khText}</td>
+              <td class="px-2.5 py-2 text-right whitespace-nowrap">
+                <button type="button" data-edit-sav-tbl="${d.key}" class="underline decoration-dotted cursor-pointer font-semibold ${d.sav > 0 ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">
+                  ${d.sav > 0 ? fmtShort(d.sav) : 'Nhập'}
+                </button>
+              </td>
+              <td class="px-3.5 py-2 text-right whitespace-nowrap text-xs font-semibold ${d.cumSav > 0 ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">
+                ${d.cumSav > 0 ? fmtShort(d.cumSav) : '—'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+        tbody.querySelectorAll('[data-edit-sav-tbl]').forEach(btn => {
+          btn.addEventListener('click', () => openEditSavingModal(btn.dataset.editSavTbl));
+        });
+      }
+
+      // TAB 4: HISTORY
+      function renderHistory() {
+        const catFilter = document.getElementById('historyCatFilter');
+        const curCatVal = catFilter.value || 'all';
+        catFilter.innerHTML = '<option value="all">Mọi hạng mục</option>' +
+          state.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+        catFilter.value = state.categories.some(c => c.id === curCatVal) ? curCatVal : 'all';
+
+        const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+        const mFilter = document.getElementById('historyMonthFilter').value || 'all';
+        const cFilter = catFilter.value || 'all';
+
+        const filtered = state.transactions
+          .filter(t => mFilter === 'all' || String(t.date).startsWith(mFilter))
+          .filter(t => cFilter === 'all' || t.categoryId === cFilter)
+          .filter(t => {
+            if (!q) return true;
+            const cat = getCategory(t.categoryId);
+            return cat.name.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q);
+          })
+          .sort((a, b) => (b.date.localeCompare(a.date) || b.id.localeCompare(a.id)));
+
+        const sum = filtered.reduce((s, t) => s + t.amount, 0);
+        document.getElementById('historyCountLabel').textContent = `${filtered.length} giao dịch`;
+        document.getElementById('historySumLabel').textContent = `Tổng: ${fmtVND(sum)}`;
+
+        const wrap = document.getElementById('historyList');
+        wrap.innerHTML = filtered.length
+          ? filtered.map(t => `<div class="px-3.5">${txRowHtml(t)}</div>`).join('')
+          : `<div class="p-6 text-center text-sm text-[var(--muted-foreground)]">Không tìm thấy giao dịch phù hợp.</div>`;
+        bindTxDelete(wrap);
+      }
+
+      // TAB 5: SETTINGS
+      function renderSettings() {
+        document.getElementById('settingGoal').value = state.goalAmount ? state.goalAmount.toLocaleString('vi-VN') : '';
+        document.getElementById('settingJarLimit').value = state.plannedJarLimit ? state.plannedJarLimit.toLocaleString('vi-VN') : '';
+
+        const wrap = document.getElementById('settingsCategoryList');
+        wrap.innerHTML = state.categories.map(cat => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${getCatColor(cat)}"></span>
+              <span class="text-sm font-semibold text-[var(--foreground)] truncate">${esc(cat.name)}</span>
+              ${cat.fixed ? `<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">Cố định</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input type="text" inputmode="decimal" data-cat-budget="${esc(cat.id)}" value="${cat.budget}"
+                class="w-28 px-2.5 py-1.5 text-sm text-right rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" />
+              <label class="flex items-center gap-1 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+                <input type="checkbox" data-cat-fixed="${esc(cat.id)}" ${cat.fixed ? 'checked' : ''} class="accent-[var(--primary)]" />
+                Cố định
+              </label>
+              <button type="button" data-del-cat="${esc(cat.id)}" title="Xóa hạng mục"
+                class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--error)] hover:bg-[var(--secondary)] transition cursor-pointer ${state.categories.length <= 1 ? 'opacity-30 pointer-events-none' : ''}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('[data-cat-budget]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const cat = state.categories.find(c => c.id === inp.dataset.catBudget);
+            if (!cat) return;
+            cat.budget = parseExactOrShortcutVND(inp.value);
+            inp.value = cat.budget;
+            saveState();
+            renderAll();
+            showToast(`Đã cập nhật hạn mức ${cat.name}: ${fmtShort(cat.budget)}`);
+          });
+        });
+
+        wrap.querySelectorAll('[data-cat-fixed]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const cat = state.categories.find(c => c.id === cb.dataset.catFixed);
+            if (!cat) return;
+            cat.fixed = cb.checked;
+            saveState();
+            renderAll();
+          });
+        });
+
+        wrap.querySelectorAll('[data-del-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.categories.length <= 1) return;
+            const id = btn.dataset.delCat;
+            const cat = getCategory(id);
+            state.categories = state.categories.filter(c => c.id !== id);
+            saveState();
+            renderAll();
+            showToast(`Đã xóa hạng mục ${cat.name}`);
+          });
+        });
+      }
+
+      // EVENT BINDINGS
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+      document.getElementById('goManageCatsBtn').addEventListener('click', () => setTab('settings'));
+      document.getElementById('viewAllHistoryBtn').addEventListener('click', () => setTab('history'));
+      document.getElementById('goPlannedQuickBtn').addEventListener('click', () => setTab('planned'));
+      document.getElementById('goSavingsBtn').addEventListener('click', () => setTab('planned'));
+      document.getElementById('ovInsightStrip').addEventListener('click', () => setTab('reports'));
+      document.getElementById('repGoQuickBtn').addEventListener('click', () => setTab('overview'));
+      document.getElementById('repGoPlannedBtn').addEventListener('click', () => setTab('planned'));
+      document.getElementById('editJarLimitBtn').addEventListener('click', openEditJarLimitModal);
+
+      function shiftMonth(delta) {
+        const next = Math.max(1, Math.min(12, parseMonthNum(state.selectedMonth) + delta));
+        state.selectedMonth = monthKey(next);
+        document.getElementById('quickDate').value = defaultDateForMonth(state.selectedMonth);
+        saveState();
+        renderAll();
+      }
+      document.getElementById('prevMonthBtn').addEventListener('click', () => shiftMonth(-1));
+      document.getElementById('nextMonthBtn').addEventListener('click', () => shiftMonth(1));
+      document.getElementById('monthSelect').addEventListener('change', (e) => {
+        state.selectedMonth = e.target.value;
+        document.getElementById('quickDate').value = defaultDateForMonth(state.selectedMonth);
+        saveState();
+        renderAll();
+      });
+
+      // Quick amount preview + live cap impact
+      const quickAmountEl = document.getElementById('quickAmount');
+      const quickAmountPreview = document.getElementById('quickAmountPreview');
+      const quickImpactPreview = document.getElementById('quickImpactPreview');
+      function updateAmountPreview() {
+        const v = parseVND(quickAmountEl.value);
+        quickAmountPreview.textContent = v > 0 ? `= ${fmtVND(v)}` : '';
+        if (v <= 0) {
+          quickImpactPreview.classList.add('hidden');
+          quickImpactPreview.textContent = '';
+          return;
+        }
+        const info = getSafeCapInfo(state.selectedMonth, selectedQuickCat);
+        const afterMonth = info.monthSpent + v;
+        const afterMonthLeft = info.totalBudget - afterMonth;
+        const afterCatLeft = info.hasCatCap ? (info.catLeft - v) : afterMonthLeft;
+        quickImpactPreview.classList.remove('hidden');
+
+        if (afterMonthLeft < 0) {
+          quickImpactPreview.style.color = 'var(--error)';
+          quickImpactPreview.style.background = 'var(--secondary)';
+          quickImpactPreview.textContent = `⚠ Sau khoản này sẽ vượt trần ${fmtShort(info.totalBudget)}/tháng mất ${fmtVND(Math.abs(afterMonthLeft))}${info.monthLeft > 0 ? ` (nên ≤ ${fmtShort(info.monthLeft)})` : ''}`;
+        } else if (info.hasCatCap && afterCatLeft < 0) {
+          quickImpactPreview.style.color = 'var(--warning)';
+          quickImpactPreview.style.background = 'var(--secondary)';
+          quickImpactPreview.textContent = `⚠ Vượt hạn mức ${info.cat.name} mất ${fmtVND(Math.abs(afterCatLeft))} · Tổng tháng: ${fmtShort(afterMonth)}/${fmtShort(info.totalBudget)}`;
+        } else {
+          quickImpactPreview.style.color = 'var(--muted-foreground)';
+          quickImpactPreview.style.background = 'var(--secondary)';
+          const catPart = info.hasCatCap ? `${info.cat.name} còn ${fmtShort(afterCatLeft)} · ` : '';
+          quickImpactPreview.textContent = `Sau khoản này: ${catPart}Tháng ${fmtShort(afterMonth)} / ${fmtShort(info.totalBudget)} (còn ${fmtShort(afterMonthLeft)})`;
+        }
+      }
+      quickAmountEl.addEventListener('input', updateAmountPreview);
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quickAmountEl.value = String(parseVND(quickAmountEl.value) + Number(btn.dataset.addAmount));
+          updateAmountPreview();
+          quickAmountEl.focus();
+        });
+      });
+
+      document.getElementById('quickEntryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseVND(quickAmountEl.value);
+        if (amount <= 0) {
+          showToast('Vui lòng nhập số tiền hợp lệ');
+          quickAmountEl.focus();
+          return;
+        }
+        addTransaction({
+          categoryId: selectedQuickCat,
+          amount,
+          date: document.getElementById('quickDate').value || defaultDateForMonth(state.selectedMonth),
+          note: document.getElementById('quickNote').value
+        });
+        quickAmountEl.value = '';
+        document.getElementById('quickNote').value = '';
+        updateAmountPreview();
+        quickAmountEl.focus();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && activeTab === 'overview') {
+          e.preventDefault();
+          quickAmountEl.focus();
+        } else if (e.key === 'Escape') {
+          document.getElementById('editModal').classList.add('hidden');
+        }
+      });
+
+      // Quick Monthly Saving Deposit Form
+      const saveDepositMonthEl = document.getElementById('saveDepositMonth');
+      const saveDepositAmountEl = document.getElementById('saveDepositAmount');
+      saveDepositMonthEl.addEventListener('change', () => {
+        saveDepositMonthEl.dataset.userTouched = '1';
+      });
+      document.querySelectorAll('.save-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          saveDepositAmountEl.value = btn.dataset.savePreset;
+          saveDepositAmountEl.focus();
+        });
+      });
+      document.getElementById('quickSaveDepositForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mk = saveDepositMonthEl.value;
+        const val = parseExactOrShortcutVND(saveDepositAmountEl.value);
+        if (val > 0) state.monthlySavings[mk] = val;
+        else delete state.monthlySavings[mk];
+        saveDepositAmountEl.value = '';
+        saveState();
+        renderAll();
+        showToast(val > 0 ? `Đã ghi gửi tiết kiệm ${monthLabel(mk)}: ${fmtShort(val)}` : `Đã xóa tiết kiệm ${monthLabel(mk)}`);
+      });
+
+      // Planned expense templates & form
+      document.querySelectorAll('.plan-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [title, month, est] = btn.dataset.planTpl.split('|');
+          state.planned.push({ id: uid('pl'), title, month: Number(month), estimated: Number(est), actual: 0, done: false, note: 'Gợi ý - có thể sửa' });
+          saveState();
+          renderAll();
+          showToast(`Đã thêm "${title}" vào hũ kế hoạch`);
+        });
+      });
+
+      document.getElementById('plannedForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('planTitle').value.trim();
+        const estimated = parseExactOrShortcutVND(document.getElementById('planAmount').value);
+        const month = Number(document.getElementById('planMonth').value) || 1;
+        const note = document.getElementById('planNote').value.trim();
+        if (!title || estimated <= 0) {
+          showToast('Vui lòng nhập tên và số tiền dự kiến');
+          return;
+        }
+        state.planned.push({ id: uid('pl'), title, month, estimated, actual: 0, done: false, note });
+        document.getElementById('planTitle').value = '';
+        document.getElementById('planAmount').value = '';
+        document.getElementById('planNote').value = '';
+        saveState();
+        renderAll();
+        showToast(`Đã thêm "${title}" vào hũ kế hoạch`);
+      });
+
+      // History filters
+      document.getElementById('historySearch').addEventListener('input', renderHistory);
+      document.getElementById('historyMonthFilter').addEventListener('change', renderHistory);
+      document.getElementById('historyCatFilter').addEventListener('change', renderHistory);
+
+      // Settings save
+      document.getElementById('saveGoalSettingsBtn').addEventListener('click', () => {
+        const g = parseExactOrShortcutVND(document.getElementById('settingGoal').value);
+        const j = parseExactOrShortcutVND(document.getElementById('settingJarLimit').value);
+        if (g > 0) state.goalAmount = g;
+        if (j > 0) state.plannedJarLimit = j;
+        saveState();
+        renderAll();
+        showToast('Đã lưu mục tiêu & hũ chi tiêu kế hoạch');
+      });
+
+      document.getElementById('addCategoryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('newCatName').value.trim();
+        const budget = parseExactOrShortcutVND(document.getElementById('newCatBudget').value);
+        const fixed = document.getElementById('newCatFixed').checked;
+        if (!name) return;
+        state.categories.push({ id: uid('cat'), name, budget, fixed, colorIdx: state.categories.length % CHART_COLORS.length });
+        document.getElementById('newCatName').value = '';
+        document.getElementById('newCatBudget').value = '';
+        document.getElementById('newCatFixed').checked = false;
+        saveState();
+        renderAll();
+        showToast(`Đã thêm hạng mục "${name}"`);
+      });
+
+      // Export CSV
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Ngay', 'Loai', 'HangMuc', 'SoTien_VND', 'GhiChu']];
+        state.transactions.forEach(t => {
+          rows.push([t.date, 'Chi thang', getCategory(t.categoryId).name, t.amount, (t.note || '').replace(/"/g, '""')]);
+        });
+        for (let m = 1; m <= 12; m++) {
+          const mk = monthKey(m);
+          const sv = getMonthSaving(mk);
+          if (sv > 0) rows.push([`${mk}-01`, 'Gui tiet kiem', `Tiet kiem T${m}`, sv, '']);
+        }
+        state.planned.forEach(p => {
+          rows.push([`${state.year}-${String(p.month).padStart(2, '0')}-01`, p.done ? 'Hu ke hoach (Da chi)' : 'Hu ke hoach (Du kien)', p.title, p.done ? (p.actual || p.estimated) : p.estimated, (p.note || '').replace(/"/g, '""')]);
+        });
+        const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v)}"`).join(',')).join('\n');
+        downloadFile(`Hailey2027Budget-chi-tieu-${state.year}.csv`, csv, 'text/csv;charset=utf-8;');
+        showToast('Đã tải file CSV (Excel / Google Sheets)');
+      });
+
+      // Copy Summary
+      document.getElementById('copyReportBtn').addEventListener('click', async () => {
+        const key = state.selectedMonth;
+        const mTx = getMonthTx(key);
+        const total = getMonthSpent(key);
+        const budget = getTotalMonthlyBudget();
+        const savedRt = getTotalSavedRealtime();
+        const jarAct = getTotalPlannedActual();
+        const lines = [
+          `📊 Hailey2027Budget · ${monthLabel(key)}: ${fmtVND(total)} / ${fmtVND(budget)}`,
+          ...state.categories.map(c => {
+            const s = mTx.filter(t => t.categoryId === c.id).reduce((a, b) => a + b.amount, 0);
+            return `  - ${c.name}: ${fmtVND(s)}${c.budget > 0 ? ` / ${fmtVND(c.budget)}` : ''}`;
+          }),
+          `🎯 Tiết kiệm real-time: ${fmtVND(savedRt)} / ${fmtVND(state.goalAmount)}`,
+          `🏺 Hũ chi tiêu kế hoạch 2027: ${fmtVND(jarAct)} / ${fmtVND(state.plannedJarLimit)}`
+        ];
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          showToast('Đã copy báo cáo tháng vào clipboard');
+        } catch {
+          showToast('Không thể copy tự động trên trình duyệt này');
+        }
+      });
+
+      // Export JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        downloadFile(`Hailey2027Budget-backup-${state.year}.json`, JSON.stringify(state, null, 2), 'application/json');
+        showToast('Đã tải file sao lưu JSON');
+      });
+
+      // Import JSON
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (!data || !Array.isArray(data.categories)) throw new Error('Invalid');
+            state = { ...createDefaultState(), ...data, schemaVersion: 2 };
+            saveState();
+            initSelects();
+            renderAll();
+            showToast('Đã khôi phục dữ liệu thành công');
+          } catch {
+            showToast('File JSON không đúng định dạng');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        if (!confirm('Bạn chắc chắn muốn xóa toàn bộ dữ liệu và đặt lại từ đầu?')) return;
+        state = createDefaultState();
+        saveState();
+        initSelects();
+        renderAll();
+        showToast('Đã đặt lại dữ liệu về mặc định');
+      });
+
+      function downloadFile(name, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('editModalClose').addEventListener('click', () => {
+        document.getElementById('editModal').classList.add('hidden');
+      });
+      document.getElementById('editModal').addEventListener('click', (e) => {
+        if (e.target.id === 'editModal') e.target.classList.add('hidden');
+      });
+
+
+      // Theme Switcher (Light / Dark)
+      const THEME_KEY = 'hailey2027_theme';
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        const isDark = t === 'dark';
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (sun && moon) {
+          sun.classList.toggle('hidden', !isDark);
+          moon.classList.toggle('hidden', isDark);
+        }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#0f1714' : '#059669');
+      }
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const initialTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(initialTheme);
+      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+
+      // Init
+      initSelects();
+      setTab('overview');
+    })();
+  </script>
+</body>
+</html>
